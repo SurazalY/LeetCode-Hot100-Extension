@@ -349,12 +349,19 @@ function renderSettings(): void {
       <p>配置保存在本机 IDE 全局状态中，不会写入当前工作区，也不会自动同步。</p>
     </section>
     <form id="settings-form" class="settings-form panel">
-      <label for="api-key">API Key</label>
-      <input id="api-key" type="password" autocomplete="off" value="${escapeHtml(settings.apiKey)}" placeholder="sk-…">
-
       <label for="base-url">Base URL</label>
-      <input id="base-url" type="url" value="${escapeHtml(settings.baseUrl)}" placeholder="https://api.example.com/v1">
+      <div class="presets-row" aria-label="端点预设">
+        <button type="button" class="preset-chip" data-preset-url="http://127.0.0.1:11434/v1" title="填入 Ollama 本地端点">Ollama (11434)</button>
+        <button type="button" class="preset-chip" data-preset-url="http://127.0.0.1:1234/v1" title="填入 LM Studio 本地端点">LM Studio (1234)</button>
+        <button type="button" class="preset-chip" data-preset-url="http://127.0.0.1:8000/v1" title="填入本地服务或 Pi 网关端点">本地服务/Pi (8000)</button>
+        <button type="button" class="preset-chip" data-preset-url="https://api.deepseek.com/v1" data-preset-model="deepseek-chat" title="填入 DeepSeek 官方端点">DeepSeek</button>
+      </div>
+      <input id="base-url" type="url" value="${escapeHtml(settings.baseUrl)}" placeholder="http://127.0.0.1:11434/v1 或 https://api.deepseek.com/v1">
       <small>填写包含版本前缀的 API 根地址；插件只会追加 /models 或 /chat/completions。</small>
+
+      <label for="api-key">API Key</label>
+      <input id="api-key" type="password" autocomplete="off" value="${escapeHtml(settings.apiKey)}" placeholder="云端 API 必填，本地服务（如 127.0.0.1）可留空">
+      <small>本地模型/代理服务可留空；云端服务需提供 Bearer Key。</small>
 
       <label for="model-id">模型 ID</label>
       <div class="inline-field">
@@ -376,6 +383,26 @@ function renderSettings(): void {
       <p>API Key 按本项目约定不做额外加密。请只在你信任的本机用户环境中使用。</p>
     </section>
   `, "设置", true);
+
+  document.querySelectorAll<HTMLElement>("[data-preset-url]").forEach((element) => {
+    element.addEventListener("click", () => {
+      const url = element.dataset.presetUrl;
+      if (url) {
+        const baseUrlInput = document.getElementById("base-url") as HTMLInputElement | null;
+        if (baseUrlInput) {
+          baseUrlInput.value = url;
+        }
+        const model = element.dataset.presetModel;
+        if (model) {
+          const modelInput = document.getElementById("model-id") as HTMLInputElement | null;
+          if (modelInput && !modelInput.value) {
+            modelInput.value = model;
+          }
+        }
+        settingsDraft = readSettingsForm();
+      }
+    });
+  });
 
   document.querySelector<HTMLElement>("[data-action='load-models']")?.addEventListener("click", () => {
     const draft = readSettingsForm();

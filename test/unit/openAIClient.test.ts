@@ -75,4 +75,25 @@ describe("OpenAIClient", () => {
       () => undefined,
     )).rejects.toThrow("[DONE]");
   });
+
+  it("allows empty apiKey for local endpoint", async () => {
+    const baseUrl = await listen(createServer((request, response) => {
+      expect(request.headers.authorization).toBe("Bearer local");
+      response.setHeader("content-type", "application/json");
+      response.end(JSON.stringify({ data: [{ id: "local-model" }] }));
+    }));
+    const client = new OpenAIClient();
+    await expect(client.listModels("", baseUrl)).resolves.toEqual(["local-model"]);
+  });
+
+  it("requires apiKey for non-local endpoints", async () => {
+    const client = new OpenAIClient();
+    await expect(client.listModels("", "https://api.deepseek.com/v1")).rejects.toThrow("云端 API 请先配置 API Key");
+  });
+
+  it("provides friendly error when local server is unreachable", async () => {
+    const client = new OpenAIClient();
+    await expect(client.listModels("", "http://127.0.0.1:59999/v1")).rejects.toThrow("无法连接到本地服务");
+  });
 });
+

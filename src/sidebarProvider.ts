@@ -1,6 +1,6 @@
 import { randomBytes, randomUUID } from "node:crypto";
 import * as vscode from "vscode";
-import { OpenAIClient } from "./openAIClient";
+import { OpenAIClient, validateSettings } from "./openAIClient";
 import { buildChatMessages } from "./prompt";
 import { ProblemRepository } from "./problemRepository";
 import { PythonRunner } from "./pythonRunner";
@@ -22,15 +22,7 @@ function errorMessage(error: unknown): string {
 }
 
 function assertReviewSettings(settings: AppSettings): void {
-  if (!settings.apiKey) {
-    throw new Error("请先在设置中填写 API Key。");
-  }
-  if (!settings.baseUrl) {
-    throw new Error("请先在设置中填写 Base URL。");
-  }
-  if (!settings.model) {
-    throw new Error("请先在设置中选择或填写模型 ID。");
-  }
+  validateSettings(settings);
 }
 
 export class SidebarProvider implements vscode.WebviewViewProvider {
