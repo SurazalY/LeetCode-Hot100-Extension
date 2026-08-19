@@ -1,0 +1,1355 @@
+[
+  {
+    "order": 68,
+    "fileName": "068寻找两个正序数组的中位数.py",
+    "testCases": [
+      {
+        "id": "068-n1",
+        "kind": "normal",
+        "input": "2 1 3 1 2\n",
+        "expectedOutput": "2.0\n",
+        "rationale": "覆盖典型场景"
+      },
+      {
+        "id": "068-n2",
+        "kind": "normal",
+        "input": "2 1 2 2 3 4\n",
+        "expectedOutput": "2.5\n",
+        "rationale": "覆盖另一组常规输入"
+      },
+      {
+        "id": "068-n3",
+        "kind": "normal",
+        "input": "3 -5 -1 10 4 -2 0 4 12\n",
+        "expectedOutput": "0.0\n",
+        "rationale": "覆盖组合或分支情况"
+      },
+      {
+        "id": "068-e1",
+        "kind": "edge",
+        "input": "0 1 7\n",
+        "expectedOutput": "7.0\n",
+        "rationale": "一个空数组与一个单元素数组的最小有效组合"
+      },
+      {
+        "id": "068-e2",
+        "kind": "edge",
+        "input": "3 -1000000 -1000000 0 2 0 1000000\n",
+        "expectedOutput": "0.0\n",
+        "rationale": "覆盖重复值及数值上下界合并后的偶数中位数"
+      }
+    ]
+  },
+  {
+    "order": 69,
+    "fileName": "069有效的括号.py",
+    "testCases": [
+      {
+        "id": "069-n1",
+        "kind": "normal",
+        "input": "()[]{}\n",
+        "expectedOutput": "true\n",
+        "rationale": "覆盖典型场景"
+      },
+      {
+        "id": "069-n2",
+        "kind": "normal",
+        "input": "([{}])\n",
+        "expectedOutput": "true\n",
+        "rationale": "覆盖另一组常规输入"
+      },
+      {
+        "id": "069-n3",
+        "kind": "normal",
+        "input": "(]\n",
+        "expectedOutput": "false\n",
+        "rationale": "覆盖组合或分支情况"
+      },
+      {
+        "id": "069-e1",
+        "kind": "edge",
+        "input": "()\n",
+        "expectedOutput": "true\n",
+        "rationale": "最短的有效匹配串"
+      },
+      {
+        "id": "069-e2",
+        "kind": "edge",
+        "input": "([)]\n",
+        "expectedOutput": "false\n",
+        "rationale": "交叉闭合导致的栈顶类型不匹配"
+      }
+    ]
+  },
+  {
+    "order": 70,
+    "fileName": "070最小栈.py",
+    "testCases": [
+      {
+        "id": "070-n1",
+        "kind": "normal",
+        "input": "7 push -2 push 0 push -3 getMin pop top getMin\n",
+        "expectedOutput": "-3\n0\n-2\n",
+        "rationale": "覆盖典型场景"
+      },
+      {
+        "id": "070-n2",
+        "kind": "normal",
+        "input": "8 push 5 push 3 getMin push 3 getMin pop top getMin\n",
+        "expectedOutput": "3\n3\n3\n3\n",
+        "rationale": "覆盖另一组常规输入"
+      },
+      {
+        "id": "070-n3",
+        "kind": "normal",
+        "input": "7 push 10 push -10 top getMin pop getMin top\n",
+        "expectedOutput": "-10\n-10\n10\n10\n",
+        "rationale": "覆盖组合或分支情况"
+      },
+      {
+        "id": "070-e1",
+        "kind": "edge",
+        "input": "2 push 42 getMin\n",
+        "expectedOutput": "42\n",
+        "rationale": "仅入栈一次后查询最小值"
+      },
+      {
+        "id": "070-e2",
+        "kind": "edge",
+        "input": "7 push -2 push -2 getMin pop getMin push -3 getMin\n",
+        "expectedOutput": "-2\n-2\n-3\n",
+        "rationale": "重复最小值弹出后仍保留最小值，并覆盖新最小值"
+      }
+    ]
+  },
+  {
+    "order": 71,
+    "fileName": "071字符串解码（难）.py",
+    "testCases": [
+      {
+        "id": "071-n1",
+        "kind": "normal",
+        "input": "3[a]2[bc]\n",
+        "expectedOutput": "aaabcbc\n",
+        "rationale": "覆盖典型场景"
+      },
+      {
+        "id": "071-n2",
+        "kind": "normal",
+        "input": "3[a2[c]]\n",
+        "expectedOutput": "accaccacc\n",
+        "rationale": "覆盖另一组常规输入"
+      },
+      {
+        "id": "071-n3",
+        "kind": "normal",
+        "input": "2[abc]3[cd]ef\n",
+        "expectedOutput": "abcabccdcdcdef\n",
+        "rationale": "覆盖组合或分支情况"
+      },
+      {
+        "id": "071-e1",
+        "kind": "edge",
+        "input": "1[z]\n",
+        "expectedOutput": "z\n",
+        "rationale": "重复次数为一的最短编码"
+      },
+      {
+        "id": "071-e2",
+        "kind": "edge",
+        "input": "2[a10[b]]\n",
+        "expectedOutput": "abbbbbbbbbbabbbbbbbbbb\n",
+        "rationale": "嵌套编码与两位重复次数"
+      }
+    ]
+  },
+  {
+    "order": 72,
+    "fileName": "072每日温度.py",
+    "testCases": [
+      {
+        "id": "072-n1",
+        "kind": "normal",
+        "input": "8 73 74 75 71 69 72 76 73\n",
+        "expectedOutput": "1 1 4 2 1 1 0 0\n",
+        "rationale": "覆盖典型场景"
+      },
+      {
+        "id": "072-n2",
+        "kind": "normal",
+        "input": "4 30 40 50 60\n",
+        "expectedOutput": "1 1 1 0\n",
+        "rationale": "覆盖另一组常规输入"
+      },
+      {
+        "id": "072-n3",
+        "kind": "normal",
+        "input": "5 70 70 70 70 70\n",
+        "expectedOutput": "0 0 0 0 0\n",
+        "rationale": "覆盖组合或分支情况"
+      },
+      {
+        "id": "072-e1",
+        "kind": "edge",
+        "input": "1 30\n",
+        "expectedOutput": "0\n",
+        "rationale": "单日温度没有后续更高温度"
+      },
+      {
+        "id": "072-e2",
+        "kind": "edge",
+        "input": "5 30 30 31 30 32\n",
+        "expectedOutput": "2 1 2 1 0\n",
+        "rationale": "相等温度不能出栈，后续升温会批量结算"
+      }
+    ]
+  },
+  {
+    "order": 73,
+    "fileName": "073柱状图中最大的矩形.py",
+    "testCases": [
+      {
+        "id": "073-n1",
+        "kind": "normal",
+        "input": "6 2 1 5 6 2 3\n",
+        "expectedOutput": "10\n",
+        "rationale": "覆盖典型场景"
+      },
+      {
+        "id": "073-n2",
+        "kind": "normal",
+        "input": "2 2 4\n",
+        "expectedOutput": "4\n",
+        "rationale": "覆盖另一组常规输入"
+      },
+      {
+        "id": "073-n3",
+        "kind": "normal",
+        "input": "5 1 2 3 4 5\n",
+        "expectedOutput": "9\n",
+        "rationale": "覆盖组合或分支情况"
+      },
+      {
+        "id": "073-e1",
+        "kind": "edge",
+        "input": "1 0\n",
+        "expectedOutput": "0\n",
+        "rationale": "单根零高度柱子"
+      },
+      {
+        "id": "073-e2",
+        "kind": "edge",
+        "input": "5 1 2 3 2 1\n",
+        "expectedOutput": "6\n",
+        "rationale": "峰形柱状图触发单调栈的连续弹栈"
+      }
+    ]
+  },
+  {
+    "order": 74,
+    "fileName": "074数组中的第K个最大元素.py",
+    "testCases": [
+      {
+        "id": "074-n1",
+        "kind": "normal",
+        "input": "6 3 2 1 5 6 4 2\n",
+        "expectedOutput": "5\n",
+        "rationale": "覆盖典型场景"
+      },
+      {
+        "id": "074-n2",
+        "kind": "normal",
+        "input": "9 3 2 3 1 2 4 5 5 6 4\n",
+        "expectedOutput": "4\n",
+        "rationale": "覆盖另一组常规输入"
+      },
+      {
+        "id": "074-n3",
+        "kind": "normal",
+        "input": "5 -1 -5 0 10 3 1\n",
+        "expectedOutput": "10\n",
+        "rationale": "覆盖组合或分支情况"
+      },
+      {
+        "id": "074-e1",
+        "kind": "edge",
+        "input": "1 -10000 1\n",
+        "expectedOutput": "-10000\n",
+        "rationale": "单元素且处于允许的负数下界"
+      },
+      {
+        "id": "074-e2",
+        "kind": "edge",
+        "input": "6 -1 -1 0 0 0 2 4\n",
+        "expectedOutput": "0\n",
+        "rationale": "第 k 大元素位于重复值组内"
+      }
+    ]
+  },
+  {
+    "order": 75,
+    "fileName": "075前 K 个高频元素（新函数）.py",
+    "testCases": [
+      {
+        "id": "075-n1",
+        "kind": "normal",
+        "input": "6 1 1 1 2 2 3 2\n",
+        "expectedOutput": "2 1\n",
+        "rationale": "覆盖典型场景"
+      },
+      {
+        "id": "075-n2",
+        "kind": "normal",
+        "input": "8 4 4 4 4 5 5 6 6 6 2\n",
+        "expectedOutput": "5 4 6\n",
+        "rationale": "覆盖另一组常规输入"
+      },
+      {
+        "id": "075-n3",
+        "kind": "normal",
+        "input": "7 -1 -1 -1 2 2 3 4 3\n",
+        "expectedOutput": "3 -1 2\n",
+        "rationale": "覆盖组合或分支情况"
+      },
+      {
+        "id": "075-e1",
+        "kind": "edge",
+        "input": "1 -10000 1\n",
+        "expectedOutput": "-10000\n",
+        "rationale": "单元素且处于允许的负数下界"
+      },
+      {
+        "id": "075-e2",
+        "kind": "edge",
+        "input": "8 -1 -1 -1 2 2 2 2 3 2\n",
+        "expectedOutput": "-1 2\n",
+        "rationale": "请求多个频率不同的高频元素"
+      }
+    ]
+  },
+  {
+    "order": 76,
+    "fileName": "076数据流的中位数.py",
+    "testCases": [
+      {
+        "id": "076-n1",
+        "kind": "normal",
+        "input": "7 addNum 1 addNum 2 findMedian addNum 3 findMedian addNum 4 findMedian\n",
+        "expectedOutput": "1.5\n2\n2.5\n",
+        "rationale": "覆盖典型场景"
+      },
+      {
+        "id": "076-n2",
+        "kind": "normal",
+        "input": "8 addNum 5 findMedian addNum 10 findMedian addNum 1 addNum 2 findMedian findMedian\n",
+        "expectedOutput": "5\n7.5\n3.5\n3.5\n",
+        "rationale": "覆盖另一组常规输入"
+      },
+      {
+        "id": "076-n3",
+        "kind": "normal",
+        "input": "7 addNum -5 addNum -1 addNum -3 findMedian addNum 0 findMedian findMedian\n",
+        "expectedOutput": "-3\n-2.0\n-2.0\n",
+        "rationale": "覆盖组合或分支情况"
+      },
+      {
+        "id": "076-e1",
+        "kind": "edge",
+        "input": "2 addNum -100000 findMedian\n",
+        "expectedOutput": "-100000\n",
+        "rationale": "单元素数据流的负数下界"
+      },
+      {
+        "id": "076-e2",
+        "kind": "edge",
+        "input": "7 addNum -100000 addNum 100000 findMedian addNum 0 findMedian addNum 5 findMedian\n",
+        "expectedOutput": "0.0\n0\n2.5\n",
+        "rationale": "交替覆盖偶数和奇数规模的双堆中位数"
+      }
+    ]
+  },
+  {
+    "order": 77,
+    "fileName": "077买卖股票的最佳时机.py",
+    "testCases": [
+      {
+        "id": "077-n1",
+        "kind": "normal",
+        "input": "6 7 1 5 3 6 4\n",
+        "expectedOutput": "5\n",
+        "rationale": "覆盖典型场景"
+      },
+      {
+        "id": "077-n2",
+        "kind": "normal",
+        "input": "5 7 6 4 3 1\n",
+        "expectedOutput": "0\n",
+        "rationale": "覆盖另一组常规输入"
+      },
+      {
+        "id": "077-n3",
+        "kind": "normal",
+        "input": "5 1 2 3 4 5\n",
+        "expectedOutput": "4\n",
+        "rationale": "覆盖组合或分支情况"
+      },
+      {
+        "id": "077-e1",
+        "kind": "edge",
+        "input": "1 9\n",
+        "expectedOutput": "0\n",
+        "rationale": "单日价格不能完成交易"
+      },
+      {
+        "id": "077-e2",
+        "kind": "edge",
+        "input": "6 7 1 5 3 6 4\n",
+        "expectedOutput": "5\n",
+        "rationale": "最低价出现在中间，后续出现最优卖点"
+      }
+    ]
+  },
+  {
+    "order": 78,
+    "fileName": "078跳跃游戏.py",
+    "testCases": [
+      {
+        "id": "078-n1",
+        "kind": "normal",
+        "input": "5 2 3 1 1 4\n",
+        "expectedOutput": "true\n",
+        "rationale": "覆盖典型场景"
+      },
+      {
+        "id": "078-n2",
+        "kind": "normal",
+        "input": "5 3 2 1 0 4\n",
+        "expectedOutput": "false\n",
+        "rationale": "覆盖另一组常规输入"
+      },
+      {
+        "id": "078-n3",
+        "kind": "normal",
+        "input": "6 2 0 2 0 1 0\n",
+        "expectedOutput": "true\n",
+        "rationale": "覆盖组合或分支情况"
+      },
+      {
+        "id": "078-e1",
+        "kind": "edge",
+        "input": "1 0\n",
+        "expectedOutput": "true\n",
+        "rationale": "单元素数组已经位于终点"
+      },
+      {
+        "id": "078-e2",
+        "kind": "edge",
+        "input": "5 3 2 1 0 4\n",
+        "expectedOutput": "false\n",
+        "rationale": "零跳跃点封死后续终点"
+      }
+    ]
+  },
+  {
+    "order": 79,
+    "fileName": "079跳跃游戏 II.py",
+    "testCases": [
+      {
+        "id": "079-n1",
+        "kind": "normal",
+        "input": "5 2 3 1 1 4\n",
+        "expectedOutput": "2\n",
+        "rationale": "覆盖典型场景"
+      },
+      {
+        "id": "079-n2",
+        "kind": "normal",
+        "input": "4 2 3 0 1\n",
+        "expectedOutput": "2\n",
+        "rationale": "覆盖另一组常规输入"
+      },
+      {
+        "id": "079-n3",
+        "kind": "normal",
+        "input": "6 1 1 1 1 1 0\n",
+        "expectedOutput": "5\n",
+        "rationale": "覆盖组合或分支情况"
+      },
+      {
+        "id": "079-e1",
+        "kind": "edge",
+        "input": "1 0\n",
+        "expectedOutput": "0\n",
+        "rationale": "单元素数组所需跳数为零"
+      },
+      {
+        "id": "079-e2",
+        "kind": "edge",
+        "input": "5 2 3 1 1 4\n",
+        "expectedOutput": "2\n",
+        "rationale": "可达前提下需要跨越多个候选落点"
+      }
+    ]
+  },
+  {
+    "order": 80,
+    "fileName": "080划分字母区间.py",
+    "testCases": [
+      {
+        "id": "080-n1",
+        "kind": "normal",
+        "input": "ababcbacadefegdehijhklij\n",
+        "expectedOutput": "9 7 8\n",
+        "rationale": "覆盖典型场景"
+      },
+      {
+        "id": "080-n2",
+        "kind": "normal",
+        "input": "eccbbbbdec\n",
+        "expectedOutput": "10\n",
+        "rationale": "覆盖另一组常规输入"
+      },
+      {
+        "id": "080-n3",
+        "kind": "normal",
+        "input": "abcdef\n",
+        "expectedOutput": "1 1 1 1 1 1\n",
+        "rationale": "覆盖组合或分支情况"
+      },
+      {
+        "id": "080-e1",
+        "kind": "edge",
+        "input": "a\n",
+        "expectedOutput": "1\n",
+        "rationale": "只有一个字符时恰有一个分段"
+      },
+      {
+        "id": "080-e2",
+        "kind": "edge",
+        "input": "eccbbbbdec\n",
+        "expectedOutput": "10\n",
+        "rationale": "重复字符的最远位置将整个字符串锁为单段"
+      }
+    ]
+  },
+  {
+    "order": 81,
+    "fileName": "081爬楼梯.py",
+    "testCases": [
+      {
+        "id": "081-n1",
+        "kind": "normal",
+        "input": "2\n",
+        "expectedOutput": "2\n",
+        "rationale": "覆盖典型场景"
+      },
+      {
+        "id": "081-n2",
+        "kind": "normal",
+        "input": "3\n",
+        "expectedOutput": "3\n",
+        "rationale": "覆盖另一组常规输入"
+      },
+      {
+        "id": "081-n3",
+        "kind": "normal",
+        "input": "10\n",
+        "expectedOutput": "89\n",
+        "rationale": "覆盖组合或分支情况"
+      },
+      {
+        "id": "081-e1",
+        "kind": "edge",
+        "input": "1\n",
+        "expectedOutput": "1\n",
+        "rationale": "一级台阶只有一种走法"
+      },
+      {
+        "id": "081-e2",
+        "kind": "edge",
+        "input": "45\n",
+        "expectedOutput": "1836311903\n",
+        "rationale": "题目允许的最大台阶数"
+      }
+    ]
+  },
+  {
+    "order": 82,
+    "fileName": "082杨辉三角.py",
+    "testCases": [
+      {
+        "id": "082-n1",
+        "kind": "normal",
+        "input": "1\n",
+        "expectedOutput": "1\n",
+        "rationale": "覆盖典型场景"
+      },
+      {
+        "id": "082-n2",
+        "kind": "normal",
+        "input": "3\n",
+        "expectedOutput": "1\n1 1\n1 2 1\n",
+        "rationale": "覆盖另一组常规输入"
+      },
+      {
+        "id": "082-n3",
+        "kind": "normal",
+        "input": "5\n",
+        "expectedOutput": "1\n1 1\n1 2 1\n1 3 3 1\n1 4 6 4 1\n",
+        "rationale": "覆盖组合或分支情况"
+      },
+      {
+        "id": "082-e1",
+        "kind": "edge",
+        "input": "1\n",
+        "expectedOutput": "1\n",
+        "rationale": "仅生成第一行"
+      },
+      {
+        "id": "082-e2",
+        "kind": "edge",
+        "input": "5\n",
+        "expectedOutput": "1\n1 1\n1 2 1\n1 3 3 1\n1 4 6 4 1\n",
+        "rationale": "多行递推验证相邻元素求和"
+      }
+    ]
+  },
+  {
+    "order": 83,
+    "fileName": "083打家劫舍.py",
+    "testCases": [
+      {
+        "id": "083-n1",
+        "kind": "normal",
+        "input": "4 1 2 3 1\n",
+        "expectedOutput": "4\n",
+        "rationale": "覆盖典型场景"
+      },
+      {
+        "id": "083-n2",
+        "kind": "normal",
+        "input": "5 2 7 9 3 1\n",
+        "expectedOutput": "12\n",
+        "rationale": "覆盖另一组常规输入"
+      },
+      {
+        "id": "083-n3",
+        "kind": "normal",
+        "input": "6 2 1 1 2 9 1\n",
+        "expectedOutput": "12\n",
+        "rationale": "覆盖组合或分支情况"
+      },
+      {
+        "id": "083-e1",
+        "kind": "edge",
+        "input": "1 0\n",
+        "expectedOutput": "0\n",
+        "rationale": "唯一房屋金额为零"
+      },
+      {
+        "id": "083-e2",
+        "kind": "edge",
+        "input": "4 5 5 5 5\n",
+        "expectedOutput": "10\n",
+        "rationale": "等值房屋需要隔屋选择"
+      }
+    ]
+  },
+  {
+    "order": 84,
+    "fileName": "084完全平方数.py",
+    "testCases": [
+      {
+        "id": "084-n1",
+        "kind": "normal",
+        "input": "12\n",
+        "expectedOutput": "3\n",
+        "rationale": "覆盖典型场景"
+      },
+      {
+        "id": "084-n2",
+        "kind": "normal",
+        "input": "13\n",
+        "expectedOutput": "2\n",
+        "rationale": "覆盖另一组常规输入"
+      },
+      {
+        "id": "084-n3",
+        "kind": "normal",
+        "input": "43\n",
+        "expectedOutput": "3\n",
+        "rationale": "覆盖组合或分支情况"
+      },
+      {
+        "id": "084-e1",
+        "kind": "edge",
+        "input": "1\n",
+        "expectedOutput": "1\n",
+        "rationale": "最小正整数本身是完全平方数"
+      },
+      {
+        "id": "084-e2",
+        "kind": "edge",
+        "input": "12\n",
+        "expectedOutput": "3\n",
+        "rationale": "非平方数且最优解需要三个平方数"
+      }
+    ]
+  },
+  {
+    "order": 85,
+    "fileName": "085零钱兑换.py",
+    "testCases": [
+      {
+        "id": "085-n1",
+        "kind": "normal",
+        "input": "3 1 2 5 11\n",
+        "expectedOutput": "3\n",
+        "rationale": "覆盖典型场景"
+      },
+      {
+        "id": "085-n2",
+        "kind": "normal",
+        "input": "3 2 5 10 27\n",
+        "expectedOutput": "4\n",
+        "rationale": "覆盖另一组常规输入"
+      },
+      {
+        "id": "085-n3",
+        "kind": "normal",
+        "input": "2 2 4 7\n",
+        "expectedOutput": "-1\n",
+        "rationale": "覆盖组合或分支情况"
+      },
+      {
+        "id": "085-e1",
+        "kind": "edge",
+        "input": "1 1 0\n",
+        "expectedOutput": "0\n",
+        "rationale": "金额为零时无需硬币"
+      },
+      {
+        "id": "085-e2",
+        "kind": "edge",
+        "input": "3 2 4 6 7\n",
+        "expectedOutput": "-1\n",
+        "rationale": "硬币面额最大公约数不能整除目标金额"
+      }
+    ]
+  },
+  {
+    "order": 86,
+    "fileName": "086单词拆分.py",
+    "testCases": [
+      {
+        "id": "086-n1",
+        "kind": "normal",
+        "input": "leetcode 2 leet code\n",
+        "expectedOutput": "true\n",
+        "rationale": "覆盖典型场景"
+      },
+      {
+        "id": "086-n2",
+        "kind": "normal",
+        "input": "applepenapple 2 apple pen\n",
+        "expectedOutput": "true\n",
+        "rationale": "覆盖另一组常规输入"
+      },
+      {
+        "id": "086-n3",
+        "kind": "normal",
+        "input": "catsandog 5 cats dog sand and cat\n",
+        "expectedOutput": "false\n",
+        "rationale": "覆盖组合或分支情况"
+      },
+      {
+        "id": "086-e1",
+        "kind": "edge",
+        "input": "a 1 a\n",
+        "expectedOutput": "true\n",
+        "rationale": "单字符可由单词典直接拆分"
+      },
+      {
+        "id": "086-e2",
+        "kind": "edge",
+        "input": "catsandog 5 cats dog sand and cat\n",
+        "expectedOutput": "false\n",
+        "rationale": "存在多个局部匹配但结尾无法拆分"
+      }
+    ]
+  },
+  {
+    "order": 87,
+    "fileName": "087最长递增子序列.py",
+    "testCases": [
+      {
+        "id": "087-n1",
+        "kind": "normal",
+        "input": "8 10 9 2 5 3 7 101 18\n",
+        "expectedOutput": "4\n",
+        "rationale": "覆盖典型场景"
+      },
+      {
+        "id": "087-n2",
+        "kind": "normal",
+        "input": "6 0 1 0 3 2 3\n",
+        "expectedOutput": "4\n",
+        "rationale": "覆盖另一组常规输入"
+      },
+      {
+        "id": "087-n3",
+        "kind": "normal",
+        "input": "6 7 7 7 7 7 7\n",
+        "expectedOutput": "1\n",
+        "rationale": "覆盖组合或分支情况"
+      },
+      {
+        "id": "087-e1",
+        "kind": "edge",
+        "input": "1 -5\n",
+        "expectedOutput": "1\n",
+        "rationale": "单个负数的递增子序列长度为一"
+      },
+      {
+        "id": "087-e2",
+        "kind": "edge",
+        "input": "5 2 2 2 2 2\n",
+        "expectedOutput": "1\n",
+        "rationale": "全相同元素不构成严格递增"
+      }
+    ]
+  },
+  {
+    "order": 88,
+    "fileName": "088乘积最大子数组.py",
+    "testCases": [
+      {
+        "id": "088-n1",
+        "kind": "normal",
+        "input": "4 2 3 -2 4\n",
+        "expectedOutput": "6\n",
+        "rationale": "覆盖典型场景"
+      },
+      {
+        "id": "088-n2",
+        "kind": "normal",
+        "input": "3 -2 0 -1\n",
+        "expectedOutput": "0\n",
+        "rationale": "覆盖另一组常规输入"
+      },
+      {
+        "id": "088-n3",
+        "kind": "normal",
+        "input": "5 -2 3 -4 0 5\n",
+        "expectedOutput": "24\n",
+        "rationale": "覆盖组合或分支情况"
+      },
+      {
+        "id": "088-e1",
+        "kind": "edge",
+        "input": "1 -7\n",
+        "expectedOutput": "-7\n",
+        "rationale": "单个负数即为最大乘积"
+      },
+      {
+        "id": "088-e2",
+        "kind": "edge",
+        "input": "5 -2 0 -1 -3 -4\n",
+        "expectedOutput": "12\n",
+        "rationale": "零重置乘积状态，后续负数对恢复正积"
+      }
+    ]
+  },
+  {
+    "order": 89,
+    "fileName": "089分割等和子集.py",
+    "testCases": [
+      {
+        "id": "089-n1",
+        "kind": "normal",
+        "input": "4 1 5 11 5\n",
+        "expectedOutput": "true\n",
+        "rationale": "覆盖典型场景"
+      },
+      {
+        "id": "089-n2",
+        "kind": "normal",
+        "input": "4 1 2 3 5\n",
+        "expectedOutput": "false\n",
+        "rationale": "覆盖另一组常规输入"
+      },
+      {
+        "id": "089-n3",
+        "kind": "normal",
+        "input": "6 3 3 3 4 5 6\n",
+        "expectedOutput": "true\n",
+        "rationale": "覆盖组合或分支情况"
+      },
+      {
+        "id": "089-e1",
+        "kind": "edge",
+        "input": "1 2\n",
+        "expectedOutput": "false\n",
+        "rationale": "单个正数不能等分为两个非空子集"
+      },
+      {
+        "id": "089-e2",
+        "kind": "edge",
+        "input": "4 1 2 5 10\n",
+        "expectedOutput": "false\n",
+        "rationale": "总和为偶数但不存在目标和子集"
+      }
+    ]
+  },
+  {
+    "order": 90,
+    "fileName": "090最长有效括号.py",
+    "testCases": [
+      {
+        "id": "090-n1",
+        "kind": "normal",
+        "input": "(()\n",
+        "expectedOutput": "2\n",
+        "rationale": "覆盖典型场景"
+      },
+      {
+        "id": "090-n2",
+        "kind": "normal",
+        "input": ")()())\n",
+        "expectedOutput": "4\n",
+        "rationale": "覆盖另一组常规输入"
+      },
+      {
+        "id": "090-n3",
+        "kind": "normal",
+        "input": "()(())\n",
+        "expectedOutput": "6\n",
+        "rationale": "覆盖组合或分支情况"
+      },
+      {
+        "id": "090-e1",
+        "kind": "edge",
+        "input": "(\n",
+        "expectedOutput": "0\n",
+        "rationale": "单个左括号不含有效子串"
+      },
+      {
+        "id": "090-e2",
+        "kind": "edge",
+        "input": ")()())\n",
+        "expectedOutput": "4\n",
+        "rationale": "前导右括号触发边界重置，保留中间最长段"
+      }
+    ]
+  },
+  {
+    "order": 91,
+    "fileName": "091不同路径.py",
+    "testCases": [
+      {
+        "id": "091-n1",
+        "kind": "normal",
+        "input": "3 7\n",
+        "expectedOutput": "28\n",
+        "rationale": "覆盖典型场景"
+      },
+      {
+        "id": "091-n2",
+        "kind": "normal",
+        "input": "3 2\n",
+        "expectedOutput": "3\n",
+        "rationale": "覆盖另一组常规输入"
+      },
+      {
+        "id": "091-n3",
+        "kind": "normal",
+        "input": "10 10\n",
+        "expectedOutput": "48620\n",
+        "rationale": "覆盖组合或分支情况"
+      },
+      {
+        "id": "091-e1",
+        "kind": "edge",
+        "input": "1 1\n",
+        "expectedOutput": "1\n",
+        "rationale": "一行一列时只有一条路径"
+      },
+      {
+        "id": "091-e2",
+        "kind": "edge",
+        "input": "1 5\n",
+        "expectedOutput": "1\n",
+        "rationale": "单行网格退化为唯一向右路径"
+      }
+    ]
+  },
+  {
+    "order": 92,
+    "fileName": "092最小路径和.py",
+    "testCases": [
+      {
+        "id": "092-n1",
+        "kind": "normal",
+        "input": "3 3 1 3 1 1 5 1 4 2 1\n",
+        "expectedOutput": "7\n",
+        "rationale": "覆盖典型场景"
+      },
+      {
+        "id": "092-n2",
+        "kind": "normal",
+        "input": "2 3 1 2 3 4 5 6\n",
+        "expectedOutput": "12\n",
+        "rationale": "覆盖另一组常规输入"
+      },
+      {
+        "id": "092-n3",
+        "kind": "normal",
+        "input": "3 2 1 100 1 1 1 1\n",
+        "expectedOutput": "4\n",
+        "rationale": "覆盖组合或分支情况"
+      },
+      {
+        "id": "092-e1",
+        "kind": "edge",
+        "input": "1 1 0\n",
+        "expectedOutput": "0\n",
+        "rationale": "单个零权格子"
+      },
+      {
+        "id": "092-e2",
+        "kind": "edge",
+        "input": "1 4 5 1 2 3\n",
+        "expectedOutput": "11\n",
+        "rationale": "单行网格退化为唯一向右路径"
+      }
+    ]
+  },
+  {
+    "order": 93,
+    "fileName": "093最长回文子串.py",
+    "testCases": [
+      {
+        "id": "093-n1",
+        "kind": "normal",
+        "input": "babad\n",
+        "expectedOutput": "bab\n",
+        "rationale": "覆盖典型场景"
+      },
+      {
+        "id": "093-n2",
+        "kind": "normal",
+        "input": "cbbd\n",
+        "expectedOutput": "bb\n",
+        "rationale": "覆盖另一组常规输入"
+      },
+      {
+        "id": "093-n3",
+        "kind": "normal",
+        "input": "forgeeksskeegfor\n",
+        "expectedOutput": "geeksskeeg\n",
+        "rationale": "覆盖组合或分支情况"
+      },
+      {
+        "id": "093-e1",
+        "kind": "edge",
+        "input": "a\n",
+        "expectedOutput": "a\n",
+        "rationale": "单字符自身为最长回文"
+      },
+      {
+        "id": "093-e2",
+        "kind": "edge",
+        "input": "aaaa\n",
+        "expectedOutput": "aaaa\n",
+        "rationale": "全相同字符形成覆盖全文的回文"
+      }
+    ]
+  },
+  {
+    "order": 94,
+    "fileName": "094最长公共子序列.py",
+    "testCases": [
+      {
+        "id": "094-n1",
+        "kind": "normal",
+        "input": "abcde ace\n",
+        "expectedOutput": "3\n",
+        "rationale": "覆盖典型场景"
+      },
+      {
+        "id": "094-n2",
+        "kind": "normal",
+        "input": "abc abc\n",
+        "expectedOutput": "3\n",
+        "rationale": "覆盖另一组常规输入"
+      },
+      {
+        "id": "094-n3",
+        "kind": "normal",
+        "input": "abc def\n",
+        "expectedOutput": "0\n",
+        "rationale": "覆盖组合或分支情况"
+      },
+      {
+        "id": "094-e1",
+        "kind": "edge",
+        "input": "a a\n",
+        "expectedOutput": "1\n",
+        "rationale": "相同的单字符字符串"
+      },
+      {
+        "id": "094-e2",
+        "kind": "edge",
+        "input": "abc def\n",
+        "expectedOutput": "0\n",
+        "rationale": "两个字符串没有公共子序列"
+      }
+    ]
+  },
+  {
+    "order": 95,
+    "fileName": "095编辑距离.py",
+    "testCases": [
+      {
+        "id": "095-n1",
+        "kind": "normal",
+        "input": "horse ros\n",
+        "expectedOutput": "3\n",
+        "rationale": "覆盖典型场景"
+      },
+      {
+        "id": "095-n2",
+        "kind": "normal",
+        "input": "intention execution\n",
+        "expectedOutput": "5\n",
+        "rationale": "覆盖另一组常规输入"
+      },
+      {
+        "id": "095-n3",
+        "kind": "normal",
+        "input": "kitten sitting\n",
+        "expectedOutput": "3\n",
+        "rationale": "覆盖组合或分支情况"
+      },
+      {
+        "id": "095-e1",
+        "kind": "edge",
+        "input": "a b\n",
+        "expectedOutput": "1\n",
+        "rationale": "单字符替换距离"
+      },
+      {
+        "id": "095-e2",
+        "kind": "edge",
+        "input": "abc abc\n",
+        "expectedOutput": "0\n",
+        "rationale": "相同字符串的编辑距离为零"
+      }
+    ]
+  },
+  {
+    "order": 96,
+    "fileName": "096只出现一次的数字.py",
+    "testCases": [
+      {
+        "id": "096-n1",
+        "kind": "normal",
+        "input": "3 2 2 1\n",
+        "expectedOutput": "1\n",
+        "rationale": "覆盖典型场景"
+      },
+      {
+        "id": "096-n2",
+        "kind": "normal",
+        "input": "5 4 1 2 1 2\n",
+        "expectedOutput": "4\n",
+        "rationale": "覆盖另一组常规输入"
+      },
+      {
+        "id": "096-n3",
+        "kind": "normal",
+        "input": "5 -1 -1 -2 -2 7\n",
+        "expectedOutput": "7\n",
+        "rationale": "覆盖组合或分支情况"
+      },
+      {
+        "id": "096-e1",
+        "kind": "edge",
+        "input": "1 0\n",
+        "expectedOutput": "0\n",
+        "rationale": "唯一元素为零"
+      },
+      {
+        "id": "096-e2",
+        "kind": "edge",
+        "input": "3 -30000 2 2\n",
+        "expectedOutput": "-30000\n",
+        "rationale": "唯一数处于允许的负数下界"
+      }
+    ]
+  },
+  {
+    "order": 97,
+    "fileName": "097多数元素.py",
+    "testCases": [
+      {
+        "id": "097-n1",
+        "kind": "normal",
+        "input": "3 3 2 3\n",
+        "expectedOutput": "3\n",
+        "rationale": "覆盖典型场景"
+      },
+      {
+        "id": "097-n2",
+        "kind": "normal",
+        "input": "7 2 2 1 1 1 2 2\n",
+        "expectedOutput": "2\n",
+        "rationale": "覆盖另一组常规输入"
+      },
+      {
+        "id": "097-n3",
+        "kind": "normal",
+        "input": "5 -1 -1 -1 2 2\n",
+        "expectedOutput": "-1\n",
+        "rationale": "覆盖组合或分支情况"
+      },
+      {
+        "id": "097-e1",
+        "kind": "edge",
+        "input": "1 99\n",
+        "expectedOutput": "99\n",
+        "rationale": "单元素必为多数元素"
+      },
+      {
+        "id": "097-e2",
+        "kind": "edge",
+        "input": "5 1 2 2 3 2\n",
+        "expectedOutput": "2\n",
+        "rationale": "多数元素仅以最小严格多数票数出现"
+      }
+    ]
+  },
+  {
+    "order": 98,
+    "fileName": "098颜色分类.py",
+    "testCases": [
+      {
+        "id": "098-n1",
+        "kind": "normal",
+        "input": "6 2 0 2 1 1 0\n",
+        "expectedOutput": "0 0 1 1 2 2\n",
+        "rationale": "覆盖典型场景"
+      },
+      {
+        "id": "098-n2",
+        "kind": "normal",
+        "input": "3 2 0 1\n",
+        "expectedOutput": "0 1 2\n",
+        "rationale": "覆盖另一组常规输入"
+      },
+      {
+        "id": "098-n3",
+        "kind": "normal",
+        "input": "6 1 1 1 1 1 1\n",
+        "expectedOutput": "1 1 1 1 1 1\n",
+        "rationale": "覆盖组合或分支情况"
+      },
+      {
+        "id": "098-e1",
+        "kind": "edge",
+        "input": "1 0\n",
+        "expectedOutput": "0\n",
+        "rationale": "只含一种颜色的最短数组"
+      },
+      {
+        "id": "098-e2",
+        "kind": "edge",
+        "input": "5 2 2 2 2 2\n",
+        "expectedOutput": "2 2 2 2 2\n",
+        "rationale": "全为同一种最高颜色时保持不变"
+      }
+    ]
+  },
+  {
+    "order": 99,
+    "fileName": "099下一个排列.py",
+    "testCases": [
+      {
+        "id": "099-n1",
+        "kind": "normal",
+        "input": "3 1 2 3\n",
+        "expectedOutput": "1 3 2\n",
+        "rationale": "覆盖典型场景"
+      },
+      {
+        "id": "099-n2",
+        "kind": "normal",
+        "input": "3 3 2 1\n",
+        "expectedOutput": "1 2 3\n",
+        "rationale": "覆盖另一组常规输入"
+      },
+      {
+        "id": "099-n3",
+        "kind": "normal",
+        "input": "3 1 1 5\n",
+        "expectedOutput": "1 5 1\n",
+        "rationale": "覆盖组合或分支情况"
+      },
+      {
+        "id": "099-e1",
+        "kind": "edge",
+        "input": "1 0\n",
+        "expectedOutput": "0\n",
+        "rationale": "单元素排列没有下一个排列"
+      },
+      {
+        "id": "099-e2",
+        "kind": "edge",
+        "input": "4 1 1 5 1\n",
+        "expectedOutput": "1 5 1 1\n",
+        "rationale": "重复值后缀中寻找恰好更大的交换元素"
+      }
+    ]
+  },
+  {
+    "order": 100,
+    "fileName": "100寻找重复数.py",
+    "testCases": [
+      {
+        "id": "100-n1",
+        "kind": "normal",
+        "input": "5 1 3 4 2 2\n",
+        "expectedOutput": "2\n",
+        "rationale": "覆盖典型场景"
+      },
+      {
+        "id": "100-n2",
+        "kind": "normal",
+        "input": "5 3 1 3 4 2\n",
+        "expectedOutput": "3\n",
+        "rationale": "覆盖另一组常规输入"
+      },
+      {
+        "id": "100-n3",
+        "kind": "normal",
+        "input": "5 3 3 3 3 3\n",
+        "expectedOutput": "3\n",
+        "rationale": "覆盖组合或分支情况"
+      },
+      {
+        "id": "100-e1",
+        "kind": "edge",
+        "input": "2 1 1\n",
+        "expectedOutput": "1\n",
+        "rationale": "最短数组中唯一合法重复值"
+      },
+      {
+        "id": "100-e2",
+        "kind": "edge",
+        "input": "6 5 1 4 2 3 5\n",
+        "expectedOutput": "5\n",
+        "rationale": "重复值位于允许范围的上界"
+      }
+    ]
+  }
+]

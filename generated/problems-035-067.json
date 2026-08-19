@@ -1,0 +1,1355 @@
+[
+  {
+    "order": 35,
+    "fileName": "035LRU 缓存.py",
+    "testCases": [
+      {
+        "id": "035-n1",
+        "kind": "normal",
+        "input": "2 6\nput 1 1\nput 2 2\nget 1\nput 3 3\nget 2\nget 3\n",
+        "expectedOutput": "1\n-1\n3\n",
+        "rationale": "覆盖 LRU 访问与淘汰"
+      },
+      {
+        "id": "035-n2",
+        "kind": "normal",
+        "input": "1 5\nput 9 8\nget 9\nput 7 6\nget 9\nget 7\n",
+        "expectedOutput": "8\n-1\n6\n",
+        "rationale": "常规功能场景"
+      },
+      {
+        "id": "035-n3",
+        "kind": "normal",
+        "input": "2 5\nput 1 1\nput 1 10\nget 1\nput 2 2\nget 2\n",
+        "expectedOutput": "10\n2\n",
+        "rationale": "常规功能场景"
+      },
+      {
+        "id": "035-e1",
+        "kind": "edge",
+        "input": "3 1\nget 42\n",
+        "expectedOutput": "-1\n",
+      "rationale": "空缓存上的首次查询，验证未命中不会改变缓存状态"
+      },
+      {
+        "id": "035-e2",
+        "kind": "edge",
+      "input": "1 5\nput 0 0\nput 1 1\nget 0\nget 1\nget 2\n",
+      "expectedOutput": "-1\n1\n-1\n",
+      "rationale": "容量为一时插入新键必须淘汰旧键，同时覆盖键和值为零"
+      }
+    ]
+  },
+  {
+    "order": 36,
+    "fileName": "036二叉树的中序遍历.py",
+    "testCases": [
+      {
+        "id": "036-n1",
+        "kind": "normal",
+        "input": "7 1 2 3 4 5 6 7\n",
+        "expectedOutput": "4 2 5 1 6 3 7\n",
+        "rationale": "常规功能场景"
+      },
+      {
+        "id": "036-n2",
+        "kind": "normal",
+        "input": "5 1 2 3 null 4\n",
+        "expectedOutput": "2 4 1 3\n",
+        "rationale": "常规功能场景"
+      },
+      {
+        "id": "036-n3",
+        "kind": "normal",
+        "input": "3 1 null 2\n",
+        "expectedOutput": "1 2\n",
+        "rationale": "常规功能场景"
+      },
+      {
+        "id": "036-e1",
+        "kind": "edge",
+        "input": "0\n",
+        "expectedOutput": "\n",
+      "rationale": "题目允许空树，遍历结果应为空行"
+      },
+      {
+        "id": "036-e2",
+        "kind": "edge",
+      "input": "4 1 2 null 3\n",
+      "expectedOutput": "3 2 1\n",
+      "rationale": "仅左子树的退化链，验证中序遍历的回溯顺序"
+      }
+    ]
+  },
+  {
+    "order": 37,
+    "fileName": "037二叉树的最大深度.py",
+    "testCases": [
+      {
+        "id": "037-n1",
+        "kind": "normal",
+        "input": "7 1 2 3 4 5 6 7\n",
+        "expectedOutput": "3\n",
+        "rationale": "常规功能场景"
+      },
+      {
+        "id": "037-n2",
+        "kind": "normal",
+        "input": "5 1 2 3 null 4\n",
+        "expectedOutput": "3\n",
+        "rationale": "常规功能场景"
+      },
+      {
+        "id": "037-n3",
+        "kind": "normal",
+        "input": "3 1 null 2\n",
+        "expectedOutput": "2\n",
+        "rationale": "常规功能场景"
+      },
+      {
+        "id": "037-e1",
+        "kind": "edge",
+        "input": "0\n",
+        "expectedOutput": "0\n",
+      "rationale": "空树的最大深度定义为零"
+      },
+      {
+        "id": "037-e2",
+        "kind": "edge",
+      "input": "6 1 2 null 3 null 4\n",
+      "expectedOutput": "4\n",
+      "rationale": "仅左分支的四节点链，验证深度按节点数而非边数计算"
+      }
+    ]
+  },
+  {
+    "order": 38,
+    "fileName": "038翻转二叉树.py",
+    "testCases": [
+      {
+        "id": "038-n1",
+        "kind": "normal",
+        "input": "7 1 2 3 4 5 6 7\n",
+        "expectedOutput": "1 3 2 7 6 5 4\n",
+        "rationale": "常规功能场景"
+      },
+      {
+        "id": "038-n2",
+        "kind": "normal",
+        "input": "5 1 2 3 null 4\n",
+        "expectedOutput": "1 3 2 null null 4\n",
+        "rationale": "常规功能场景"
+      },
+      {
+        "id": "038-n3",
+        "kind": "normal",
+        "input": "3 1 null 2\n",
+        "expectedOutput": "1 2\n",
+        "rationale": "常规功能场景"
+      },
+      {
+        "id": "038-e1",
+        "kind": "edge",
+        "input": "0\n",
+        "expectedOutput": "\n",
+      "rationale": "题目允许空树，翻转后仍应输出空行"
+      },
+      {
+        "id": "038-e2",
+        "kind": "edge",
+      "input": "6 1 2 null 3 null 4\n",
+      "expectedOutput": "1 null 2 null 3 null 4\n",
+      "rationale": "左侧退化链翻转为右侧退化链，覆盖空子指针位置"
+      }
+    ]
+  },
+  {
+    "order": 39,
+    "fileName": "039对称二叉树.py",
+    "testCases": [
+      {
+        "id": "039-n1",
+        "kind": "normal",
+      "input": "7 1 2 2 3 4 4 3\n",
+      "expectedOutput": "true\n",
+      "rationale": "完整镜像树，覆盖非空对称分支"
+      },
+      {
+        "id": "039-n2",
+        "kind": "normal",
+        "input": "5 1 2 3 null 4\n",
+        "expectedOutput": "false\n",
+        "rationale": "常规功能场景"
+      },
+      {
+        "id": "039-n3",
+        "kind": "normal",
+        "input": "3 1 null 2\n",
+        "expectedOutput": "false\n",
+        "rationale": "常规功能场景"
+      },
+      {
+        "id": "039-e1",
+        "kind": "edge",
+        "input": "0\n",
+        "expectedOutput": "true\n",
+      "rationale": "空树按定义是对称的"
+      },
+      {
+        "id": "039-e2",
+        "kind": "edge",
+      "input": "5 1 2 2 null 3\n",
+      "expectedOutput": "false\n",
+      "rationale": "左右节点值相同但结构不镜像，防止只比较节点值"
+      }
+    ]
+  },
+  {
+    "order": 40,
+    "fileName": "040二叉树的直径.py",
+    "testCases": [
+      {
+        "id": "040-n1",
+        "kind": "normal",
+        "input": "7 1 2 3 4 5 6 7\n",
+        "expectedOutput": "4\n",
+        "rationale": "常规功能场景"
+      },
+      {
+        "id": "040-n2",
+        "kind": "normal",
+        "input": "5 1 2 3 null 4\n",
+        "expectedOutput": "3\n",
+        "rationale": "常规功能场景"
+      },
+      {
+        "id": "040-n3",
+        "kind": "normal",
+        "input": "3 1 null 2\n",
+        "expectedOutput": "1\n",
+        "rationale": "常规功能场景"
+      },
+      {
+        "id": "040-e1",
+        "kind": "edge",
+        "input": "0\n",
+        "expectedOutput": "0\n",
+      "rationale": "空树没有路径，直径为零"
+      },
+      {
+        "id": "040-e2",
+        "kind": "edge",
+      "input": "6 1 2 null 3 null 4\n",
+      "expectedOutput": "3\n",
+      "rationale": "单侧四节点链的直径为三条边"
+      }
+    ]
+  },
+  {
+    "order": 41,
+    "fileName": "041二叉树的层序遍历.py",
+    "testCases": [
+      {
+        "id": "041-n1",
+        "kind": "normal",
+        "input": "7 1 2 3 4 5 6 7\n",
+        "expectedOutput": "3\n1\n2 3\n4 5 6 7\n",
+        "rationale": "常规功能场景"
+      },
+      {
+        "id": "041-n2",
+        "kind": "normal",
+        "input": "5 1 2 3 null 4\n",
+        "expectedOutput": "3\n1\n2 3\n4\n",
+        "rationale": "常规功能场景"
+      },
+      {
+        "id": "041-n3",
+        "kind": "normal",
+        "input": "3 1 null 2\n",
+        "expectedOutput": "2\n1\n2\n",
+        "rationale": "常规功能场景"
+      },
+      {
+        "id": "041-e1",
+        "kind": "edge",
+        "input": "0\n",
+        "expectedOutput": "0\n",
+      "rationale": "空树没有层级，输出层数零"
+      },
+      {
+        "id": "041-e2",
+        "kind": "edge",
+      "input": "6 1 2 null 3 null 4\n",
+      "expectedOutput": "4\n1\n2\n3\n4\n",
+      "rationale": "左侧退化链应产生四个单节点层"
+      }
+    ]
+  },
+  {
+    "order": 42,
+    "fileName": "042将有序数组转换为二叉搜索树.py",
+    "testCases": [
+      {
+        "id": "042-n1",
+        "kind": "normal",
+        "input": "5 -10 -3 0 5 9\n",
+        "expectedOutput": "0 -3 9 -10 null 5\n",
+        "rationale": "常规功能场景"
+      },
+      {
+        "id": "042-n2",
+        "kind": "normal",
+        "input": "6 1 2 3 4 5 6\n",
+        "expectedOutput": "4 2 6 1 3 5\n",
+        "rationale": "常规功能场景"
+      },
+      {
+        "id": "042-n3",
+        "kind": "normal",
+        "input": "3 -2 0 8\n",
+        "expectedOutput": "0 -2 8\n",
+        "rationale": "常规功能场景"
+      },
+      {
+        "id": "042-e1",
+        "kind": "edge",
+        "input": "0\n",
+        "expectedOutput": "\n",
+      "rationale": "空数组允许构造为空树，层序输出为空行"
+      },
+      {
+        "id": "042-e2",
+        "kind": "edge",
+        "input": "1 42\n",
+        "expectedOutput": "42\n",
+      "rationale": "单元素有序数组是最小非空输入，根即该元素"
+      }
+    ]
+  },
+  {
+    "order": 43,
+    "fileName": "043验证二叉搜索树.py",
+    "testCases": [
+      {
+        "id": "043-n1",
+        "kind": "normal",
+        "input": "7 1 2 3 4 5 6 7\n",
+        "expectedOutput": "false\n",
+        "rationale": "常规功能场景"
+      },
+      {
+        "id": "043-n2",
+        "kind": "normal",
+        "input": "5 1 2 3 null 4\n",
+        "expectedOutput": "false\n",
+        "rationale": "常规功能场景"
+      },
+      {
+        "id": "043-n3",
+        "kind": "normal",
+        "input": "3 1 null 2\n",
+        "expectedOutput": "true\n",
+        "rationale": "常规功能场景"
+      },
+      {
+        "id": "043-e1",
+        "kind": "edge",
+        "input": "0\n",
+        "expectedOutput": "true\n",
+      "rationale": "空树满足 BST 定义"
+      },
+      {
+        "id": "043-e2",
+        "kind": "edge",
+      "input": "3 2 2 3\n",
+      "expectedOutput": "false\n",
+      "rationale": "左子节点与根重复，验证 BST 的严格不等关系"
+      }
+    ]
+  },
+  {
+    "order": 44,
+    "fileName": "044二叉搜索树中第 K 小的元素.py",
+    "testCases": [
+      {
+        "id": "044-n1",
+        "kind": "normal",
+        "input": "8 5 3 6 2 4 null null 1\n3\n",
+        "expectedOutput": "3\n",
+        "rationale": "常规功能场景"
+      },
+      {
+        "id": "044-n2",
+        "kind": "normal",
+        "input": "5 3 1 4 null 2\n1\n",
+        "expectedOutput": "1\n",
+        "rationale": "常规功能场景"
+      },
+      {
+        "id": "044-n3",
+        "kind": "normal",
+        "input": "5 3 1 4 null 2\n4\n",
+        "expectedOutput": "4\n",
+        "rationale": "常规功能场景"
+      },
+      {
+        "id": "044-e1",
+        "kind": "edge",
+        "input": "1 8\n1\n",
+        "expectedOutput": "8\n",
+      "rationale": "单节点 BST 且 k=1，覆盖最小合法树和最小 k"
+      },
+      {
+        "id": "044-e2",
+        "kind": "edge",
+      "input": "5 1 null 2 null 3\n3\n",
+      "expectedOutput": "3\n",
+      "rationale": "右侧退化 BST 取最大 k，验证中序计数跨越空左子树"
+      }
+    ]
+  },
+  {
+    "order": 45,
+    "fileName": "045二叉树的右视图.py",
+    "testCases": [
+      {
+        "id": "045-n1",
+        "kind": "normal",
+        "input": "7 1 2 3 4 5 6 7\n",
+        "expectedOutput": "1 3 7\n",
+        "rationale": "常规功能场景"
+      },
+      {
+        "id": "045-n2",
+        "kind": "normal",
+        "input": "5 1 2 3 null 4\n",
+        "expectedOutput": "1 3 4\n",
+        "rationale": "常规功能场景"
+      },
+      {
+        "id": "045-n3",
+        "kind": "normal",
+        "input": "3 1 null 2\n",
+        "expectedOutput": "1 2\n",
+        "rationale": "常规功能场景"
+      },
+      {
+        "id": "045-e1",
+        "kind": "edge",
+        "input": "0\n",
+        "expectedOutput": "\n",
+      "rationale": "空树的右视图为空行"
+      },
+      {
+        "id": "045-e2",
+        "kind": "edge",
+      "input": "6 1 2 null 3 null 4\n",
+      "expectedOutput": "1 2 3 4\n",
+      "rationale": "左侧退化链中每层唯一节点都必须可见"
+      }
+    ]
+  },
+  {
+    "order": 46,
+    "fileName": "046二叉树展开为链表.py",
+    "testCases": [
+      {
+        "id": "046-n1",
+        "kind": "normal",
+        "input": "7 1 2 3 4 5 6 7\n",
+        "expectedOutput": "1 null 2 null 4 null 5 null 3 null 6 null 7\n",
+        "rationale": "常规功能场景"
+      },
+      {
+        "id": "046-n2",
+        "kind": "normal",
+        "input": "5 1 2 3 null 4\n",
+        "expectedOutput": "1 null 2 null 4 null 3\n",
+        "rationale": "常规功能场景"
+      },
+      {
+        "id": "046-n3",
+        "kind": "normal",
+        "input": "3 1 null 2\n",
+        "expectedOutput": "1 null 2\n",
+        "rationale": "常规功能场景"
+      },
+      {
+        "id": "046-e1",
+        "kind": "edge",
+        "input": "0\n",
+        "expectedOutput": "\n",
+      "rationale": "空树展开后仍为空树"
+      },
+      {
+        "id": "046-e2",
+        "kind": "edge",
+      "input": "6 1 2 null 3 null 4\n",
+      "expectedOutput": "1 null 2 null 3 null 4\n",
+      "rationale": "左侧退化链展开后必须全部改为右指针"
+      }
+    ]
+  },
+  {
+    "order": 47,
+    "fileName": "047从前序与中序遍历序列构造二叉树.py",
+    "testCases": [
+      {
+        "id": "047-n1",
+        "kind": "normal",
+        "input": "5 3 9 20 15 7 9 3 15 20 7\n",
+        "expectedOutput": "3 9 20 null null 15 7\n",
+        "rationale": "常规功能场景"
+      },
+      {
+        "id": "047-n2",
+        "kind": "normal",
+        "input": "3 1 2 3 1 2 3\n",
+        "expectedOutput": "1 null 2 null 3\n",
+        "rationale": "常规功能场景"
+      },
+      {
+        "id": "047-n3",
+        "kind": "normal",
+        "input": "3 3 2 1 1 2 3\n",
+        "expectedOutput": "3 2 null 1\n",
+        "rationale": "常规功能场景"
+      },
+      {
+        "id": "047-e1",
+        "kind": "edge",
+        "input": "1 42 42\n",
+        "expectedOutput": "42\n",
+      "rationale": "单元素前序和中序是最小合法重建输入"
+      },
+      {
+        "id": "047-e2",
+        "kind": "edge",
+      "input": "4 1 2 3 4 1 2 3 4\n",
+      "expectedOutput": "1 null 2 null 3 null 4\n",
+      "rationale": "前序与中序均递增时重建纯右链，覆盖递归边界"
+      }
+    ]
+  },
+  {
+    "order": 48,
+    "fileName": "048路径总和 III.py",
+    "testCases": [
+      {
+        "id": "048-n1",
+        "kind": "normal",
+        "input": "11 10 5 -3 3 2 null 11 3 -2 null 1\n8\n",
+        "expectedOutput": "3\n",
+        "rationale": "常规功能场景"
+      },
+      {
+        "id": "048-n2",
+        "kind": "normal",
+        "input": "7 1 -1 -1 1 1 1 1\n0\n",
+        "expectedOutput": "6\n",
+        "rationale": "常规功能场景"
+      },
+      {
+        "id": "048-n3",
+        "kind": "normal",
+        "input": "5 5 4 8 11 null\n9\n",
+        "expectedOutput": "1\n",
+        "rationale": "常规功能场景"
+      },
+      {
+        "id": "048-e1",
+        "kind": "edge",
+        "input": "0\n0\n",
+        "expectedOutput": "0\n",
+      "rationale": "空树不存在向下路径，目标为零仍应返回零"
+      },
+      {
+        "id": "048-e2",
+        "kind": "edge",
+      "input": "7 0 0 0 0 0 0 0\n0\n",
+      "expectedOutput": "17\n",
+      "rationale": "全零三层树产生大量相同前缀和，验证多条重叠路径计数"
+      }
+    ]
+  },
+  {
+    "order": 49,
+    "fileName": "049二叉树的最近公共祖先.py",
+    "testCases": [
+      {
+        "id": "049-n1",
+        "kind": "normal",
+        "input": "11 3 5 1 6 2 0 8 null null 7 4\n5 1\n",
+        "expectedOutput": "3\n",
+        "rationale": "常规功能场景"
+      },
+      {
+        "id": "049-n2",
+        "kind": "normal",
+        "input": "11 3 5 1 6 2 0 8 null null 7 4\n5 4\n",
+        "expectedOutput": "5\n",
+        "rationale": "常规功能场景"
+      },
+      {
+        "id": "049-n3",
+        "kind": "normal",
+        "input": "7 6 2 8 0 4 7 9\n7 9\n",
+        "expectedOutput": "8\n",
+        "rationale": "常规功能场景"
+      },
+      {
+        "id": "049-e1",
+        "kind": "edge",
+      "input": "3 -1 -2 0\n-1 -2\n",
+      "expectedOutput": "-1\n",
+      "rationale": "p 是 q 的祖先，且节点值为负数"
+      },
+      {
+        "id": "049-e2",
+        "kind": "edge",
+      "input": "5 1 null 2 null 3\n2 3\n",
+      "expectedOutput": "2\n",
+      "rationale": "右侧退化树中相邻祖先和后代的最近公共祖先"
+      }
+    ]
+  },
+  {
+    "order": 50,
+    "fileName": "050二叉树中的最大路径和.py",
+    "testCases": [
+      {
+        "id": "050-n1",
+        "kind": "normal",
+        "input": "7 -10 9 20 null null 15 7\n",
+        "expectedOutput": "42\n",
+        "rationale": "常规功能场景"
+      },
+      {
+        "id": "050-n2",
+        "kind": "normal",
+        "input": "5 1 2 3 4 5\n",
+        "expectedOutput": "11\n",
+        "rationale": "常规功能场景"
+      },
+      {
+        "id": "050-n3",
+        "kind": "normal",
+        "input": "7 2 -1 -2 null null 3 4\n",
+        "expectedOutput": "5\n",
+        "rationale": "常规功能场景"
+      },
+      {
+        "id": "050-e1",
+        "kind": "edge",
+        "input": "1 -3\n",
+        "expectedOutput": "-3\n",
+      "rationale": "单个负节点验证最大路径不能被错误置为零"
+      },
+      {
+        "id": "050-e2",
+        "kind": "edge",
+        "input": "3 -2 -1 -3\n",
+        "expectedOutput": "-1\n",
+      "rationale": "全负树应选择值最大的单节点路径，而不是连接负贡献"
+      }
+    ]
+  },
+  {
+    "order": 51,
+    "fileName": "051岛屿数量.py",
+    "testCases": [
+      {
+        "id": "051-n1",
+        "kind": "normal",
+        "input": "4 5\n11000\n11000\n00100\n00011\n",
+        "expectedOutput": "3\n",
+        "rationale": "常规功能场景"
+      },
+      {
+        "id": "051-n2",
+        "kind": "normal",
+        "input": "3 3\n111\n111\n111\n",
+        "expectedOutput": "1\n",
+        "rationale": "常规功能场景"
+      },
+      {
+        "id": "051-n3",
+        "kind": "normal",
+        "input": "3 4\n1010\n0101\n1010\n",
+        "expectedOutput": "6\n",
+        "rationale": "常规功能场景"
+      },
+      {
+        "id": "051-e1",
+        "kind": "edge",
+        "input": "1 1\n0\n",
+        "expectedOutput": "0\n",
+      "rationale": "最小网格且全水，岛屿数为零"
+      },
+      {
+        "id": "051-e2",
+        "kind": "edge",
+        "input": "1 1\n1\n",
+        "expectedOutput": "1\n",
+      "rationale": "最小网格且唯一陆地，岛屿数为一"
+      }
+    ]
+  },
+  {
+    "order": 52,
+    "fileName": "052腐烂的橘子.py",
+    "testCases": [
+      {
+        "id": "052-n1",
+        "kind": "normal",
+        "input": "3 3\n2 1 1\n1 1 0\n0 1 1\n",
+        "expectedOutput": "4\n",
+        "rationale": "常规功能场景"
+      },
+      {
+        "id": "052-n2",
+        "kind": "normal",
+        "input": "3 3\n2 1 1\n0 1 1\n1 0 1\n",
+        "expectedOutput": "-1\n",
+        "rationale": "常规功能场景"
+      },
+      {
+        "id": "052-n3",
+        "kind": "normal",
+        "input": "2 3\n0 2 2\n1 1 1\n",
+        "expectedOutput": "2\n",
+        "rationale": "常规功能场景"
+      },
+      {
+        "id": "052-e1",
+        "kind": "edge",
+        "input": "1 1\n0\n",
+        "expectedOutput": "0\n",
+      "rationale": "最小网格只有空单元，没有新鲜橘子时耗时为零"
+      },
+      {
+        "id": "052-e2",
+        "kind": "edge",
+        "input": "1 1\n1\n",
+        "expectedOutput": "-1\n",
+      "rationale": "最小网格只有新鲜橘子且无腐烂源，结果必须为 -1"
+      }
+    ]
+  },
+  {
+    "order": 53,
+    "fileName": "053课程表.py",
+    "testCases": [
+      {
+        "id": "053-n1",
+        "kind": "normal",
+        "input": "2 1\n1 0\n",
+        "expectedOutput": "true\n",
+        "rationale": "常规功能场景"
+      },
+      {
+        "id": "053-n2",
+        "kind": "normal",
+        "input": "2 2\n1 0\n0 1\n",
+        "expectedOutput": "false\n",
+        "rationale": "常规功能场景"
+      },
+      {
+        "id": "053-n3",
+        "kind": "normal",
+        "input": "4 3\n1 0\n2 0\n3 1\n",
+        "expectedOutput": "true\n",
+        "rationale": "常规功能场景"
+      },
+      {
+        "id": "053-e1",
+        "kind": "edge",
+      "input": "1 0\n",
+      "expectedOutput": "true\n",
+      "rationale": "最少一门课程且无先修关系，可以完成"
+      },
+      {
+        "id": "053-e2",
+        "kind": "edge",
+        "input": "1 1\n0 0\n",
+        "expectedOutput": "false\n",
+      "rationale": "单课程自环是最小的有向环，应判定无法完成"
+      }
+    ]
+  },
+  {
+    "order": 54,
+    "fileName": "054实现 Trie (前缀树).py",
+    "testCases": [
+      {
+        "id": "054-n1",
+        "kind": "normal",
+        "input": "6\ninsert apple\nsearch apple\nsearch app\nstartsWith app\ninsert app\nsearch app\n",
+        "expectedOutput": "true\nfalse\ntrue\ntrue\n",
+        "rationale": "常规功能场景"
+      },
+      {
+        "id": "054-n2",
+        "kind": "normal",
+        "input": "5\ninsert dog\ninsert dot\nstartsWith do\nsearch dog\nsearch dove\n",
+        "expectedOutput": "true\ntrue\nfalse\n",
+        "rationale": "常规功能场景"
+      },
+      {
+        "id": "054-n3",
+        "kind": "normal",
+        "input": "4\ninsert a\nstartsWith a\nsearch a\nstartsWith ab\n",
+        "expectedOutput": "true\ntrue\nfalse\n",
+        "rationale": "常规功能场景"
+      },
+      {
+        "id": "054-e1",
+        "kind": "edge",
+        "input": "1\nsearch none\n",
+        "expectedOutput": "false\n",
+      "rationale": "空 Trie 上查询不存在单词，验证未插入路径"
+      },
+      {
+        "id": "054-e2",
+        "kind": "edge",
+      "input": "4\ninsert abc\nsearch ab\nstartsWith abc\nsearch abc\n",
+      "expectedOutput": "false\ntrue\ntrue\n",
+      "rationale": "前缀存在但尚未标记为完整单词，区分 search 与 startsWith"
+      }
+    ]
+  },
+  {
+    "order": 55,
+    "fileName": "055全排列.py",
+    "testCases": [
+      {
+        "id": "055-n1",
+        "kind": "normal",
+        "input": "3 1 2 3\n",
+        "expectedOutput": "6\n1 2 3\n1 3 2\n2 1 3\n2 3 1\n3 1 2\n3 2 1\n",
+        "rationale": "常规功能场景"
+      },
+      {
+        "id": "055-n2",
+        "kind": "normal",
+        "input": "2 -1 4\n",
+        "expectedOutput": "2\n-1 4\n4 -1\n",
+        "rationale": "常规功能场景"
+      },
+      {
+        "id": "055-n3",
+        "kind": "normal",
+        "input": "1 7\n",
+        "expectedOutput": "1\n7\n",
+        "rationale": "常规功能场景"
+      },
+      {
+        "id": "055-e1",
+        "kind": "edge",
+      "input": "1 0\n",
+      "expectedOutput": "1\n0\n",
+      "rationale": "单元素数组是全排列的最小合法输入，零也是合法元素"
+      },
+      {
+        "id": "055-e2",
+        "kind": "edge",
+      "input": "2 -10 10\n",
+      "expectedOutput": "2\n-10 10\n10 -10\n",
+      "rationale": "两个取值端点的不同元素，验证负数和排列顺序"
+      }
+    ]
+  },
+  {
+    "order": 56,
+    "fileName": "056子集.py",
+    "testCases": [
+      {
+        "id": "056-n1",
+        "kind": "normal",
+        "input": "3 1 2 3\n",
+        "expectedOutput": "8\n\n1\n1 2\n1 2 3\n1 3\n2\n2 3\n3\n",
+        "rationale": "常规功能场景"
+      },
+      {
+        "id": "056-n2",
+        "kind": "normal",
+        "input": "2 -1 4\n",
+        "expectedOutput": "4\n\n-1\n-1 4\n4\n",
+        "rationale": "常规功能场景"
+      },
+      {
+        "id": "056-n3",
+        "kind": "normal",
+        "input": "1 7\n",
+        "expectedOutput": "2\n\n7\n",
+        "rationale": "常规功能场景"
+      },
+      {
+        "id": "056-e1",
+        "kind": "edge",
+        "input": "0\n",
+        "expectedOutput": "1\n\n",
+      "rationale": "空数组允许且只包含一个空子集，空行是其 ACM 表示"
+      },
+      {
+        "id": "056-e2",
+        "kind": "edge",
+      "input": "2 -10 10\n",
+      "expectedOutput": "4\n\n-10\n-10 10\n10\n",
+      "rationale": "含正负端点的两元素集合，覆盖每个元素取与不取"
+      }
+    ]
+  },
+  {
+    "order": 57,
+    "fileName": "057电话号码的字母组合.py",
+    "testCases": [
+      {
+        "id": "057-n1",
+        "kind": "normal",
+        "input": "23\n",
+        "expectedOutput": "9\nad\nae\naf\nbd\nbe\nbf\ncd\nce\ncf\n",
+        "rationale": "常规功能场景"
+      },
+      {
+        "id": "057-n2",
+        "kind": "normal",
+        "input": "7\n",
+        "expectedOutput": "4\np\nq\nr\ns\n",
+        "rationale": "常规功能场景"
+      },
+      {
+        "id": "057-n3",
+        "kind": "normal",
+        "input": "92\n",
+        "expectedOutput": "12\nwa\nwb\nwc\nxa\nxb\nxc\nya\nyb\nyc\nza\nzb\nzc\n",
+        "rationale": "常规功能场景"
+      },
+      {
+        "id": "057-e1",
+        "kind": "edge",
+        "input": "\n",
+        "expectedOutput": "0\n",
+      "rationale": "空行代表空字符串，题目允许时组合数为零"
+      },
+      {
+        "id": "057-e2",
+        "kind": "edge",
+        "input": "2\n",
+        "expectedOutput": "3\na\nb\nc\n",
+      "rationale": "单个数字 2 是最短非空输入，恰有三个字母分支"
+      }
+    ]
+  },
+  {
+    "order": 58,
+    "fileName": "058组合总和.py",
+    "testCases": [
+      {
+        "id": "058-n1",
+        "kind": "normal",
+        "input": "4 2 3 6 7 7\n",
+        "expectedOutput": "2\n2 2 3\n7\n",
+        "rationale": "常规功能场景"
+      },
+      {
+        "id": "058-n2",
+        "kind": "normal",
+        "input": "3 2 3 5 8\n",
+        "expectedOutput": "3\n2 2 2 2\n2 3 3\n3 5\n",
+        "rationale": "常规功能场景"
+      },
+      {
+        "id": "058-n3",
+        "kind": "normal",
+        "input": "2 4 5 9\n",
+        "expectedOutput": "1\n4 5\n",
+        "rationale": "常规功能场景"
+      },
+      {
+        "id": "058-e1",
+        "kind": "edge",
+      "input": "1 2 1\n",
+      "expectedOutput": "0\n",
+      "rationale": "最小候选值大于目标，验证无解组合"
+      },
+      {
+        "id": "058-e2",
+        "kind": "edge",
+        "input": "1 3 3\n",
+        "expectedOutput": "1\n3\n",
+      "rationale": "单个候选数等于目标，是最小的非空解"
+      }
+    ]
+  },
+  {
+    "order": 59,
+    "fileName": "059括号生成.py",
+    "testCases": [
+      {
+        "id": "059-n1",
+        "kind": "normal",
+        "input": "3\n",
+        "expectedOutput": "5\n((()))\n(()())\n(())()\n()(())\n()()()\n",
+        "rationale": "常规功能场景"
+      },
+      {
+        "id": "059-n2",
+        "kind": "normal",
+        "input": "2\n",
+        "expectedOutput": "2\n(())\n()()\n",
+        "rationale": "常规功能场景"
+      },
+      {
+        "id": "059-n3",
+        "kind": "normal",
+        "input": "1\n",
+        "expectedOutput": "1\n()\n",
+        "rationale": "常规功能场景"
+      },
+      {
+        "id": "059-e1",
+        "kind": "edge",
+      "input": "1\n",
+      "expectedOutput": "1\n()\n",
+      "rationale": "n=1 是题目允许的最小值，只有一组括号"
+      },
+      {
+        "id": "059-e2",
+        "kind": "edge",
+        "input": "4\n",
+        "expectedOutput": "14\n(((())))\n((()()))\n((())())\n((()))()\n(()(()))\n(()()())\n(()())()\n(())(())\n(())()()\n()((()))\n()(()())\n()(())()\n()()(())\n()()()()\n",
+      "rationale": "n=4 分支数显著增加，验证回溯不会遗漏或生成非法括号"
+      }
+    ]
+  },
+  {
+    "order": 60,
+    "fileName": "060单词搜索.py",
+    "testCases": [
+      {
+        "id": "060-n1",
+        "kind": "normal",
+        "input": "3 4\nABCE\nSFCS\nADEE\nABCCED\n",
+        "expectedOutput": "true\n",
+        "rationale": "常规功能场景"
+      },
+      {
+        "id": "060-n2",
+        "kind": "normal",
+        "input": "3 4\nABCE\nSFCS\nADEE\nSEE\n",
+        "expectedOutput": "true\n",
+        "rationale": "常规功能场景"
+      },
+      {
+        "id": "060-n3",
+        "kind": "normal",
+        "input": "2 2\nAB\nCD\nACDB\n",
+        "expectedOutput": "true\n",
+        "rationale": "常规功能场景"
+      },
+      {
+        "id": "060-e1",
+        "kind": "edge",
+        "input": "1 1\nA\nA\n",
+        "expectedOutput": "true\n",
+      "rationale": "单单元格且单字母匹配，是最小可找到路径"
+      },
+      {
+        "id": "060-e2",
+        "kind": "edge",
+      "input": "1 2\nAB\nABA\n",
+      "expectedOutput": "false\n",
+      "rationale": "单行中只能通过复用首格才能拼出单词，验证禁止重复访问格子"
+      }
+    ]
+  },
+  {
+    "order": 61,
+    "fileName": "061分割回文串.py",
+    "testCases": [
+      {
+        "id": "061-n1",
+        "kind": "normal",
+        "input": "aab\n",
+        "expectedOutput": "2\na a b\naa b\n",
+        "rationale": "常规功能场景"
+      },
+      {
+        "id": "061-n2",
+        "kind": "normal",
+        "input": "efe\n",
+        "expectedOutput": "2\ne f e\nefe\n",
+        "rationale": "常规功能场景"
+      },
+      {
+        "id": "061-n3",
+        "kind": "normal",
+        "input": "abc\n",
+        "expectedOutput": "1\na b c\n",
+        "rationale": "常规功能场景"
+      },
+      {
+        "id": "061-e1",
+        "kind": "edge",
+        "input": "a\n",
+        "expectedOutput": "1\na\n",
+      "rationale": "单字符字符串只有一种分割方案"
+      },
+      {
+        "id": "061-e2",
+        "kind": "edge",
+        "input": "aaaa\n",
+        "expectedOutput": "8\na a a a\na a aa\na aa a\na aaa\naa a a\naa aa\naaa a\naaaa\n",
+      "rationale": "全相同字符会产生全部 2^(n-1) 种回文切分，覆盖重叠回文"
+      }
+    ]
+  },
+  {
+    "order": 62,
+    "fileName": "062N 皇后.py",
+    "testCases": [
+      {
+        "id": "062-n1",
+        "kind": "normal",
+        "input": "3\n",
+        "expectedOutput": "0\n",
+        "rationale": "常规功能场景"
+      },
+      {
+        "id": "062-n2",
+        "kind": "normal",
+        "input": "4\n",
+        "expectedOutput": "2\n.Q..\n...Q\nQ...\n..Q.\n..Q.\nQ...\n...Q\n.Q..\n",
+        "rationale": "常规功能场景"
+      },
+      {
+        "id": "062-n3",
+        "kind": "normal",
+        "input": "5\n",
+        "expectedOutput": "10\nQ....\n..Q..\n....Q\n.Q...\n...Q.\nQ....\n...Q.\n.Q...\n....Q\n..Q..\n.Q...\n...Q.\nQ....\n..Q..\n....Q\n.Q...\n....Q\n..Q..\nQ....\n...Q.\n..Q..\nQ....\n...Q.\n.Q...\n....Q\n..Q..\n....Q\n.Q...\n...Q.\nQ....\n...Q.\nQ....\n..Q..\n....Q\n.Q...\n...Q.\n.Q...\n....Q\n..Q..\nQ....\n....Q\n.Q...\n...Q.\nQ....\n..Q..\n....Q\n..Q..\nQ....\n...Q.\n.Q...\n",
+        "rationale": "常规功能场景"
+      },
+      {
+        "id": "062-e1",
+        "kind": "edge",
+        "input": "1\n",
+        "expectedOutput": "1\nQ\n",
+      "rationale": "n=1 是最小棋盘，唯一格必须放置皇后"
+      },
+      {
+        "id": "062-e2",
+        "kind": "edge",
+        "input": "2\n",
+        "expectedOutput": "0\n",
+      "rationale": "n=2 无可行摆法，覆盖零结果分支"
+      }
+    ]
+  },
+  {
+    "order": 63,
+    "fileName": "063搜索插入位置.py",
+    "testCases": [
+      {
+        "id": "063-n1",
+        "kind": "normal",
+        "input": "4 1 3 5 6 5\n",
+        "expectedOutput": "2\n",
+        "rationale": "常规功能场景"
+      },
+      {
+        "id": "063-n2",
+        "kind": "normal",
+        "input": "4 1 3 5 6 2\n",
+        "expectedOutput": "1\n",
+        "rationale": "常规功能场景"
+      },
+      {
+        "id": "063-n3",
+        "kind": "normal",
+        "input": "4 1 3 5 6 7\n",
+        "expectedOutput": "4\n",
+        "rationale": "常规功能场景"
+      },
+      {
+        "id": "063-e1",
+        "kind": "edge",
+        "input": "1 5 1\n",
+        "expectedOutput": "0\n",
+      "rationale": "单元素数组且目标小于首元素，插入位置为左端点"
+      },
+      {
+        "id": "063-e2",
+        "kind": "edge",
+      "input": "1 5 6\n",
+      "expectedOutput": "1\n",
+      "rationale": "单元素数组且目标大于首元素，插入位置为右端点"
+      }
+    ]
+  },
+  {
+    "order": 64,
+    "fileName": "064搜索二维矩阵.py",
+    "testCases": [
+      {
+        "id": "064-n1",
+        "kind": "normal",
+        "input": "3 4\n1 3 5 7\n10 11 16 20\n23 30 34 60\n3\n",
+        "expectedOutput": "true\n",
+        "rationale": "常规功能场景"
+      },
+      {
+        "id": "064-n2",
+        "kind": "normal",
+        "input": "3 4\n1 3 5 7\n10 11 16 20\n23 30 34 60\n13\n",
+        "expectedOutput": "false\n",
+        "rationale": "常规功能场景"
+      },
+      {
+        "id": "064-n3",
+        "kind": "normal",
+        "input": "2 3\n-5 -2 0\n3 8 9\n-2\n",
+        "expectedOutput": "true\n",
+        "rationale": "常规功能场景"
+      },
+      {
+        "id": "064-e1",
+        "kind": "edge",
+        "input": "1 1\n4\n4\n",
+        "expectedOutput": "true\n",
+      "rationale": "1x1 矩阵命中唯一元素"
+      },
+      {
+        "id": "064-e2",
+        "kind": "edge",
+        "input": "1 1\n4\n3\n",
+        "expectedOutput": "false\n",
+      "rationale": "1x1 矩阵查找较小值，验证未命中边界"
+      }
+    ]
+  },
+  {
+    "order": 65,
+    "fileName": "065在排序数组中查找元素的第一个和最后一个位置.py",
+    "testCases": [
+      {
+        "id": "065-n1",
+        "kind": "normal",
+        "input": "6 5 7 7 8 8 10 8\n",
+        "expectedOutput": "3 4\n",
+        "rationale": "常规功能场景"
+      },
+      {
+        "id": "065-n2",
+        "kind": "normal",
+        "input": "6 5 7 7 8 8 10 6\n",
+        "expectedOutput": "-1 -1\n",
+        "rationale": "常规功能场景"
+      },
+      {
+        "id": "065-n3",
+        "kind": "normal",
+        "input": "4 2 2 2 2 2\n",
+        "expectedOutput": "0 3\n",
+        "rationale": "常规功能场景"
+      },
+      {
+        "id": "065-e1",
+        "kind": "edge",
+        "input": "0 0\n",
+        "expectedOutput": "-1 -1\n",
+      "rationale": "题目允许空数组，范围应为两个 -1"
+      },
+      {
+        "id": "065-e2",
+        "kind": "edge",
+        "input": "1 -1 -1\n",
+        "expectedOutput": "0 0\n",
+      "rationale": "单元素负数数组命中时起止下标均为零"
+      }
+    ]
+  },
+  {
+    "order": 66,
+    "fileName": "066搜索旋转排序数组.py",
+    "testCases": [
+      {
+        "id": "066-n1",
+        "kind": "normal",
+        "input": "7 4 5 6 7 0 1 2 0\n",
+        "expectedOutput": "4\n",
+        "rationale": "常规功能场景"
+      },
+      {
+        "id": "066-n2",
+        "kind": "normal",
+        "input": "7 4 5 6 7 0 1 2 3\n",
+        "expectedOutput": "-1\n",
+        "rationale": "常规功能场景"
+      },
+      {
+        "id": "066-n3",
+        "kind": "normal",
+        "input": "5 1 2 3 4 5 4\n",
+        "expectedOutput": "3\n",
+        "rationale": "常规功能场景"
+      },
+      {
+        "id": "066-e1",
+        "kind": "edge",
+        "input": "1 1 0\n",
+        "expectedOutput": "-1\n",
+      "rationale": "单元素旋转数组查找不存在目标"
+      },
+      {
+        "id": "066-e2",
+        "kind": "edge",
+        "input": "1 1 1\n",
+        "expectedOutput": "0\n",
+      "rationale": "单元素旋转数组命中唯一合法下标零"
+      }
+    ]
+  },
+  {
+    "order": 67,
+    "fileName": "067寻找旋转排序数组中的最小值.py",
+    "testCases": [
+      {
+        "id": "067-n1",
+        "kind": "normal",
+        "input": "5 3 4 5 1 2\n",
+        "expectedOutput": "1\n",
+        "rationale": "常规功能场景"
+      },
+      {
+        "id": "067-n2",
+        "kind": "normal",
+        "input": "7 4 5 6 7 0 1 2\n",
+        "expectedOutput": "0\n",
+        "rationale": "常规功能场景"
+      },
+      {
+        "id": "067-n3",
+        "kind": "normal",
+        "input": "4 11 13 15 17\n",
+        "expectedOutput": "11\n",
+        "rationale": "常规功能场景"
+      },
+      {
+        "id": "067-e1",
+        "kind": "edge",
+        "input": "1 -5\n",
+        "expectedOutput": "-5\n",
+      "rationale": "单元素数组的最小值就是该负数"
+      },
+      {
+        "id": "067-e2",
+        "kind": "edge",
+        "input": "2 2 1\n",
+        "expectedOutput": "1\n",
+      "rationale": "两元素在旋转点处分界，是最短的非平凡旋转数组"
+      }
+    ]
+  }
+]

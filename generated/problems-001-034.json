@@ -1,0 +1,1396 @@
+[
+  {
+    "order": 1,
+    "fileName": "001两数之和.py",
+    "testCases": [
+      {
+        "id": "001-n1",
+        "kind": "normal",
+        "input": "4\n2 7 11 15\n9\n",
+        "expectedOutput": "0 1\n",
+        "rationale": "经典互补数配对。"
+      },
+      {
+        "id": "001-n2",
+        "kind": "normal",
+        "input": "3\n3 2 4\n6\n",
+        "expectedOutput": "1 2\n",
+        "rationale": "目标由中后位置组成。"
+      },
+      {
+        "id": "001-n3",
+        "kind": "normal",
+        "input": "3\n3 3 4\n6\n",
+        "expectedOutput": "0 1\n",
+        "rationale": "包含重复元素的配对。"
+      },
+      {
+        "id": "001-e1",
+        "kind": "edge",
+        "input": "4\n-3 4 3 90\n0\n",
+        "expectedOutput": "0 2\n",
+        "rationale": "包含负数且目标为零。"
+      },
+      {
+        "id": "001-e2",
+        "kind": "edge",
+        "input": "2\n0 4\n4\n",
+        "expectedOutput": "0 1\n",
+        "rationale": "最短有效数组。"
+      }
+    ]
+  },
+  {
+    "order": 2,
+    "fileName": "002字母异位词.py",
+    "testCases": [
+      {
+        "id": "002-n1",
+        "kind": "normal",
+        "input": "6\neat\ntea\ntan\nate\nnat\nbat\n",
+        "expectedOutput": "3\neat tea ate\ntan nat\nbat\n",
+        "rationale": "多组异位词分组。"
+      },
+      {
+        "id": "002-n2",
+        "kind": "normal",
+        "input": "4\narc\ncar\nrat\ntar\n",
+        "expectedOutput": "2\narc car\nrat tar\n",
+        "rationale": "两组各含两个字符串。"
+      },
+      {
+        "id": "002-n3",
+        "kind": "normal",
+        "input": "4\nab\nba\nabc\ncab\n",
+        "expectedOutput": "2\nab ba\nabc cab\n",
+        "rationale": "不同长度的异位词组。"
+      },
+      {
+        "id": "002-e1",
+        "kind": "edge",
+        "input": "1\n\n",
+        "expectedOutput": "1\n\n",
+        "rationale": "空字符串作为单个元素。"
+      },
+      {
+        "id": "002-e2",
+        "kind": "edge",
+        "input": "1\na\n",
+        "expectedOutput": "1\na\n",
+        "rationale": "单字符字符串。"
+      }
+    ]
+  },
+  {
+    "order": 3,
+    "fileName": "003最长连续序列.py",
+    "testCases": [
+      {
+        "id": "003-n1",
+        "kind": "normal",
+        "input": "6\n100 4 200 1 3 2\n",
+        "expectedOutput": "4\n",
+        "rationale": "无序数组中的连续段。"
+      },
+      {
+        "id": "003-n2",
+        "kind": "normal",
+        "input": "10\n0 3 7 2 5 8 4 6 0 1\n",
+        "expectedOutput": "9\n",
+        "rationale": "含重复值的长连续段。"
+      },
+      {
+        "id": "003-n3",
+        "kind": "normal",
+        "input": "6\n-2 -1 0 1 8 10\n",
+        "expectedOutput": "4\n",
+        "rationale": "跨越负数与零的连续段。"
+      },
+      {
+        "id": "003-e1",
+        "kind": "edge",
+        "input": "0\n",
+        "expectedOutput": "0\n",
+        "rationale": "空数组。"
+      },
+      {
+        "id": "003-e2",
+        "kind": "edge",
+        "input": "1\n42\n",
+        "expectedOutput": "1\n",
+        "rationale": "单元素数组。"
+      }
+    ]
+  },
+  {
+    "order": 4,
+    "fileName": "004移动零.py",
+    "testCases": [
+      {
+        "id": "004-n1",
+        "kind": "normal",
+        "input": "5\n0 1 0 3 12\n",
+        "expectedOutput": "1 3 12 0 0\n",
+        "rationale": "零元素穿插在数组中。"
+      },
+      {
+        "id": "004-n2",
+        "kind": "normal",
+        "input": "5\n1 2 3 4 5\n",
+        "expectedOutput": "1 2 3 4 5\n",
+        "rationale": "不存在零元素。"
+      },
+      {
+        "id": "004-n3",
+        "kind": "normal",
+        "input": "6\n0 0 1 0 2 0\n",
+        "expectedOutput": "1 2 0 0 0 0\n",
+        "rationale": "多数元素为零。"
+      },
+      {
+        "id": "004-e1",
+        "kind": "edge",
+        "input": "1\n0\n",
+        "expectedOutput": "0\n",
+        "rationale": "仅一个零。"
+      },
+      {
+        "id": "004-e2",
+        "kind": "edge",
+        "input": "3\n0 0 0\n",
+        "expectedOutput": "0 0 0\n",
+        "rationale": "所有元素均为零，验证原地扫描不会改变全零序列。"
+      }
+    ]
+  },
+  {
+    "order": 5,
+    "fileName": "005盛最多水的容器.py",
+    "testCases": [
+      {
+        "id": "005-n1",
+        "kind": "normal",
+        "input": "9\n1 8 6 2 5 4 8 3 7\n",
+        "expectedOutput": "49\n",
+        "rationale": "经典双指针示例。"
+      },
+      {
+        "id": "005-n2",
+        "kind": "normal",
+        "input": "6\n1 2 3 4 5 6\n",
+        "expectedOutput": "9\n",
+        "rationale": "单调递增高度。"
+      },
+      {
+        "id": "005-n3",
+        "kind": "normal",
+        "input": "6\n6 5 4 3 2 1\n",
+        "expectedOutput": "9\n",
+        "rationale": "单调递减高度。"
+      },
+      {
+        "id": "005-e1",
+        "kind": "edge",
+        "input": "2\n1 1\n",
+        "expectedOutput": "1\n",
+        "rationale": "最小合法长度。"
+      },
+      {
+        "id": "005-e2",
+        "kind": "edge",
+        "input": "3\n0 0 0\n",
+        "expectedOutput": "0\n",
+        "rationale": "全部高度为零。"
+      }
+    ]
+  },
+  {
+    "order": 6,
+    "fileName": "006三数之和.py",
+    "testCases": [
+      {
+        "id": "006-n1",
+        "kind": "normal",
+        "input": "6\n-1 0 1 2 -1 -4\n",
+        "expectedOutput": "2\n-1 -1 2\n-1 0 1\n",
+        "rationale": "含两个不重复三元组。"
+      },
+      {
+        "id": "006-n2",
+        "kind": "normal",
+        "input": "3\n0 1 1\n",
+        "expectedOutput": "0\n",
+        "rationale": "不存在满足条件的三元组。"
+      },
+      {
+        "id": "006-n3",
+        "kind": "normal",
+        "input": "5\n-2 0 0 2 2\n",
+        "expectedOutput": "1\n-2 0 2\n",
+        "rationale": "跳过重复三元组。"
+      },
+      {
+        "id": "006-e1",
+        "kind": "edge",
+        "input": "3\n0 0 0\n",
+        "expectedOutput": "1\n0 0 0\n",
+        "rationale": "唯一的全零三元组。"
+      },
+      {
+        "id": "006-e2",
+        "kind": "edge",
+        "input": "3\n1 1 1\n",
+        "expectedOutput": "0\n",
+        "rationale": "最小合法长度且全为正数，触发排序后首元素为正时的提前结束。"
+      }
+    ]
+  },
+  {
+    "order": 7,
+    "fileName": "007接雨水.py",
+    "testCases": [
+      {
+        "id": "007-n1",
+        "kind": "normal",
+        "input": "12\n0 1 0 2 1 0 1 3 2 1 2 1\n",
+        "expectedOutput": "6\n",
+        "rationale": "经典多凹槽积水。"
+      },
+      {
+        "id": "007-n2",
+        "kind": "normal",
+        "input": "6\n4 2 0 3 2 5\n",
+        "expectedOutput": "9\n",
+        "rationale": "左右边界高度不同。"
+      },
+      {
+        "id": "007-n3",
+        "kind": "normal",
+        "input": "3\n3 0 3\n",
+        "expectedOutput": "3\n",
+        "rationale": "单个凹槽。"
+      },
+      {
+        "id": "007-e1",
+        "kind": "edge",
+        "input": "1\n5\n",
+        "expectedOutput": "0\n",
+        "rationale": "单根柱子。"
+      },
+      {
+        "id": "007-e2",
+        "kind": "edge",
+        "input": "3\n0 0 0\n",
+        "expectedOutput": "0\n",
+        "rationale": "多根等高零柱，验证没有形成有效凹槽时结果为零。"
+      }
+    ]
+  },
+  {
+    "order": 8,
+    "fileName": "008无重复字符的最长子串.py",
+    "testCases": [
+      {
+        "id": "008-n1",
+        "kind": "normal",
+        "input": "abcabcbb\n",
+        "expectedOutput": "3\n",
+        "rationale": "重复后移动窗口。"
+      },
+      {
+        "id": "008-n2",
+        "kind": "normal",
+        "input": "pwwkew\n",
+        "expectedOutput": "3\n",
+        "rationale": "最长子串位于中间。"
+      },
+      {
+        "id": "008-n3",
+        "kind": "normal",
+        "input": "a b c a\n",
+        "expectedOutput": "3\n",
+        "rationale": "字符串包含空格字符。"
+      },
+      {
+        "id": "008-e1",
+        "kind": "edge",
+        "input": "\n",
+        "expectedOutput": "0\n",
+        "rationale": "空字符串。"
+      },
+      {
+        "id": "008-e2",
+        "kind": "edge",
+        "input": "aaaa\n",
+        "expectedOutput": "1\n",
+        "rationale": "所有字符相同。"
+      }
+    ]
+  },
+  {
+    "order": 9,
+    "fileName": "009找到字符串中所有字母异位词.py",
+    "testCases": [
+      {
+        "id": "009-n1",
+        "kind": "normal",
+        "input": "cbaebabacd\nabc\n",
+        "expectedOutput": "0 6\n",
+        "rationale": "多个异位词起点。"
+      },
+      {
+        "id": "009-n2",
+        "kind": "normal",
+        "input": "abab\nab\n",
+        "expectedOutput": "0 1 2\n",
+        "rationale": "重叠窗口匹配。"
+      },
+      {
+        "id": "009-n3",
+        "kind": "normal",
+        "input": "aaaaa\naa\n",
+        "expectedOutput": "0 1 2 3\n",
+        "rationale": "连续重复字符匹配。"
+      },
+      {
+        "id": "009-e1",
+        "kind": "edge",
+        "input": "abc\nd\n",
+        "expectedOutput": "\n",
+        "rationale": "模式字符完全不存在。"
+      },
+      {
+        "id": "009-e2",
+        "kind": "edge",
+        "input": "abc\nabc\n",
+        "expectedOutput": "0\n",
+        "rationale": "模式等于整个字符串。"
+      }
+    ]
+  },
+  {
+    "order": 10,
+    "fileName": "010和为 K 的子数组.py",
+    "testCases": [
+      {
+        "id": "010-n1",
+        "kind": "normal",
+        "input": "3\n1 1 1\n2\n",
+        "expectedOutput": "2\n",
+        "rationale": "三个正数中的多个区间。"
+      },
+      {
+        "id": "010-n2",
+        "kind": "normal",
+        "input": "3\n1 -1 0\n0\n",
+        "expectedOutput": "3\n",
+        "rationale": "前缀和重复出现。"
+      },
+      {
+        "id": "010-n3",
+        "kind": "normal",
+        "input": "5\n2 -2 2 -2 2\n0\n",
+        "expectedOutput": "6\n",
+        "rationale": "正负数交替。"
+      },
+      {
+        "id": "010-e1",
+        "kind": "edge",
+        "input": "3\n0 0 0\n0\n",
+        "expectedOutput": "6\n",
+        "rationale": "全零数组与零目标，重复前缀和累计所有连续子数组。"
+      },
+      {
+        "id": "010-e2",
+        "kind": "edge",
+        "input": "1\n5\n5\n",
+        "expectedOutput": "1\n",
+        "rationale": "单元素恰好等于目标。"
+      }
+    ]
+  },
+  {
+    "order": 11,
+    "fileName": "011滑动窗口最大值.py",
+    "testCases": [
+      {
+        "id": "011-n1",
+        "kind": "normal",
+        "input": "8\n1 3 -1 -3 5 3 6 7\n3\n",
+        "expectedOutput": "3 3 5 5 6 7\n",
+        "rationale": "经典滑动窗口。"
+      },
+      {
+        "id": "011-n2",
+        "kind": "normal",
+        "input": "5\n9 8 7 6 5\n2\n",
+        "expectedOutput": "9 8 7 6\n",
+        "rationale": "单调递减数组。"
+      },
+      {
+        "id": "011-n3",
+        "kind": "normal",
+        "input": "6\n1 1 1 1 1 1\n3\n",
+        "expectedOutput": "1 1 1 1\n",
+        "rationale": "窗口内值完全相同。"
+      },
+      {
+        "id": "011-e1",
+        "kind": "edge",
+        "input": "3\n4 2 5\n1\n",
+        "expectedOutput": "4 2 5\n",
+        "rationale": "窗口大小为一。"
+      },
+      {
+        "id": "011-e2",
+        "kind": "edge",
+        "input": "3\n4 2 5\n3\n",
+        "expectedOutput": "5\n",
+        "rationale": "窗口覆盖整个数组。"
+      }
+    ]
+  },
+  {
+    "order": 12,
+    "fileName": "012最小覆盖子串.py",
+    "testCases": [
+      {
+        "id": "012-n1",
+        "kind": "normal",
+        "input": "ADOBECODEBANC\nABC\n",
+        "expectedOutput": "BANC\n",
+        "rationale": "经典最小覆盖窗口。"
+      },
+      {
+        "id": "012-n2",
+        "kind": "normal",
+        "input": "aaflslflsldkalskaaa\naaa\n",
+        "expectedOutput": "aaa\n",
+        "rationale": "目标字符有重复计数。"
+      },
+      {
+        "id": "012-n3",
+        "kind": "normal",
+        "input": "abba\nab\n",
+        "expectedOutput": "ab\n",
+        "rationale": "存在多个同长度候选窗口。"
+      },
+      {
+        "id": "012-e1",
+        "kind": "edge",
+        "input": "a\na\n",
+        "expectedOutput": "a\n",
+        "rationale": "源串与目标串相同。"
+      },
+      {
+        "id": "012-e2",
+        "kind": "edge",
+        "input": "abc\nz\n",
+        "expectedOutput": "\n",
+        "rationale": "不存在覆盖窗口。"
+      }
+    ]
+  },
+  {
+    "order": 13,
+    "fileName": "013最大子数组和.py",
+    "testCases": [
+      {
+        "id": "013-n1",
+        "kind": "normal",
+        "input": "9\n-2 1 -3 4 -1 2 1 -5 4\n",
+        "expectedOutput": "6\n",
+        "rationale": "最大子数组在中部。"
+      },
+      {
+        "id": "013-n2",
+        "kind": "normal",
+        "input": "4\n1 2 3 4\n",
+        "expectedOutput": "10\n",
+        "rationale": "全部为正数。"
+      },
+      {
+        "id": "013-n3",
+        "kind": "normal",
+        "input": "5\n5 -2 3 -1 2\n",
+        "expectedOutput": "7\n",
+        "rationale": "跨越负数的最优区间。"
+      },
+      {
+        "id": "013-e1",
+        "kind": "edge",
+        "input": "1\n-5\n",
+        "expectedOutput": "-5\n",
+        "rationale": "单个负数。"
+      },
+      {
+        "id": "013-e2",
+        "kind": "edge",
+        "input": "3\n0 0 0\n",
+        "expectedOutput": "0\n",
+        "rationale": "全零数组。"
+      }
+    ]
+  },
+  {
+    "order": 14,
+    "fileName": "014合并区间.py",
+    "testCases": [
+      {
+        "id": "014-n1",
+        "kind": "normal",
+        "input": "4\n1 3\n2 6\n8 10\n15 18\n",
+        "expectedOutput": "3\n1 6\n8 10\n15 18\n",
+        "rationale": "部分区间重叠。"
+      },
+      {
+        "id": "014-n2",
+        "kind": "normal",
+        "input": "2\n1 4\n4 5\n",
+        "expectedOutput": "1\n1 5\n",
+        "rationale": "端点相接的区间。"
+      },
+      {
+        "id": "014-n3",
+        "kind": "normal",
+        "input": "3\n1 2\n5 6\n9 10\n",
+        "expectedOutput": "3\n1 2\n5 6\n9 10\n",
+        "rationale": "完全不相交的区间。"
+      },
+      {
+        "id": "014-e1",
+        "kind": "edge",
+        "input": "1\n2 7\n",
+        "expectedOutput": "1\n2 7\n",
+        "rationale": "单个区间。"
+      },
+      {
+        "id": "014-e2",
+        "kind": "edge",
+        "input": "3\n1 10\n2 3\n4 8\n",
+        "expectedOutput": "1\n1 10\n",
+        "rationale": "一个区间包含其余区间。"
+      }
+    ]
+  },
+  {
+    "order": 15,
+    "fileName": "015轮转数组.py",
+    "testCases": [
+      {
+        "id": "015-n1",
+        "kind": "normal",
+        "input": "7\n1 2 3 4 5 6 7\n3\n",
+        "expectedOutput": "5 6 7 1 2 3 4\n",
+        "rationale": "常规右轮转。"
+      },
+      {
+        "id": "015-n2",
+        "kind": "normal",
+        "input": "4\n-1 -100 3 99\n2\n",
+        "expectedOutput": "3 99 -1 -100\n",
+        "rationale": "包含负数的轮转。"
+      },
+      {
+        "id": "015-n3",
+        "kind": "normal",
+        "input": "5\n1 2 3 4 5\n7\n",
+        "expectedOutput": "4 5 1 2 3\n",
+        "rationale": "轮转次数大于长度。"
+      },
+      {
+        "id": "015-e1",
+        "kind": "edge",
+        "input": "1\n42\n100\n",
+        "expectedOutput": "42\n",
+        "rationale": "单元素和大轮转次数。"
+      },
+      {
+        "id": "015-e2",
+        "kind": "edge",
+        "input": "2\n1 2\n0\n",
+        "expectedOutput": "1 2\n",
+        "rationale": "轮转次数为零。"
+      }
+    ]
+  },
+  {
+    "order": 16,
+    "fileName": "016除自身以外数组的乘积.py",
+    "testCases": [
+      {
+        "id": "016-n1",
+        "kind": "normal",
+        "input": "4\n1 2 3 4\n",
+        "expectedOutput": "24 12 8 6\n",
+        "rationale": "无零元素的乘积。"
+      },
+      {
+        "id": "016-n2",
+        "kind": "normal",
+        "input": "2\n2 3\n",
+        "expectedOutput": "3 2\n",
+        "rationale": "最短常规数组。"
+      },
+      {
+        "id": "016-n3",
+        "kind": "normal",
+        "input": "3\n0 4 0\n",
+        "expectedOutput": "0 0 0\n",
+        "rationale": "含两个零。"
+      },
+      {
+        "id": "016-e1",
+        "kind": "edge",
+        "input": "2\n-1 1\n",
+        "expectedOutput": "1 -1\n",
+        "rationale": "最小合法数组且包含负数，验证前后缀乘积的符号处理。"
+      },
+      {
+        "id": "016-e2",
+        "kind": "edge",
+        "input": "2\n0 0\n",
+        "expectedOutput": "0 0\n",
+        "rationale": "全部为零。"
+      }
+    ]
+  },
+  {
+    "order": 17,
+    "fileName": "017缺失的第一个正数.py",
+    "testCases": [
+      {
+        "id": "017-n1",
+        "kind": "normal",
+        "input": "3\n1 2 0\n",
+        "expectedOutput": "3\n",
+        "rationale": "缺失值紧随已有前缀。"
+      },
+      {
+        "id": "017-n2",
+        "kind": "normal",
+        "input": "4\n3 4 -1 1\n",
+        "expectedOutput": "2\n",
+        "rationale": "含负数与间断。"
+      },
+      {
+        "id": "017-n3",
+        "kind": "normal",
+        "input": "5\n7 8 9 11 12\n",
+        "expectedOutput": "1\n",
+        "rationale": "最小正数缺失。"
+      },
+      {
+        "id": "017-e1",
+        "kind": "edge",
+        "input": "1\n-1\n",
+        "expectedOutput": "1\n",
+        "rationale": "最小合法数组且只有非正数，最小缺失正数仍为一。"
+      },
+      {
+        "id": "017-e2",
+        "kind": "edge",
+        "input": "1\n1\n",
+        "expectedOutput": "2\n",
+        "rationale": "只包含最小正数。"
+      }
+    ]
+  },
+  {
+    "order": 18,
+    "fileName": "018矩阵置零.py",
+    "testCases": [
+      {
+        "id": "018-n1",
+        "kind": "normal",
+        "input": "3 3\n1 1 1\n1 0 1\n1 1 1\n",
+        "expectedOutput": "1 0 1\n0 0 0\n1 0 1\n",
+        "rationale": "中间零影响一行一列。"
+      },
+      {
+        "id": "018-n2",
+        "kind": "normal",
+        "input": "3 4\n0 1 2 0\n3 4 5 2\n1 3 1 5\n",
+        "expectedOutput": "0 0 0 0\n0 4 5 0\n0 3 1 0\n",
+        "rationale": "首行含多个零。"
+      },
+      {
+        "id": "018-n3",
+        "kind": "normal",
+        "input": "2 3\n1 2 3\n4 0 6\n",
+        "expectedOutput": "1 0 3\n0 0 0\n",
+        "rationale": "非方阵的内部零。"
+      },
+      {
+        "id": "018-e1",
+        "kind": "edge",
+        "input": "1 1\n0\n",
+        "expectedOutput": "0\n",
+        "rationale": "单个零单元格。"
+      },
+      {
+        "id": "018-e2",
+        "kind": "edge",
+        "input": "1 1\n7\n",
+        "expectedOutput": "7\n",
+        "rationale": "单个非零单元格。"
+      }
+    ]
+  },
+  {
+    "order": 19,
+    "fileName": "019螺旋矩阵.py",
+    "testCases": [
+      {
+        "id": "019-n1",
+        "kind": "normal",
+        "input": "3 3\n1 2 3\n4 5 6\n7 8 9\n",
+        "expectedOutput": "1 2 3 6 9 8 7 4 5\n",
+        "rationale": "方阵螺旋遍历。"
+      },
+      {
+        "id": "019-n2",
+        "kind": "normal",
+        "input": "3 4\n1 2 3 4\n5 6 7 8\n9 10 11 12\n",
+        "expectedOutput": "1 2 3 4 8 12 11 10 9 5 6 7\n",
+        "rationale": "长方形螺旋遍历。"
+      },
+      {
+        "id": "019-n3",
+        "kind": "normal",
+        "input": "4 1\n1\n2\n3\n4\n",
+        "expectedOutput": "1 2 3 4\n",
+        "rationale": "单列矩阵。"
+      },
+      {
+        "id": "019-e1",
+        "kind": "edge",
+        "input": "1 1\n9\n",
+        "expectedOutput": "9\n",
+        "rationale": "单个元素矩阵。"
+      },
+      {
+        "id": "019-e2",
+        "kind": "edge",
+        "input": "1 4\n1 2 3 4\n",
+        "expectedOutput": "1 2 3 4\n",
+        "rationale": "单行矩阵。"
+      }
+    ]
+  },
+  {
+    "order": 20,
+    "fileName": "020旋转图像.py",
+    "testCases": [
+      {
+        "id": "020-n1",
+        "kind": "normal",
+        "input": "3\n1 2 3\n4 5 6\n7 8 9\n",
+        "expectedOutput": "7 4 1\n8 5 2\n9 6 3\n",
+        "rationale": "三阶顺时针旋转。"
+      },
+      {
+        "id": "020-n2",
+        "kind": "normal",
+        "input": "4\n5 1 9 11\n2 4 8 10\n13 3 6 7\n15 14 12 16\n",
+        "expectedOutput": "15 13 2 5\n14 3 4 1\n12 6 8 9\n16 7 10 11\n",
+        "rationale": "四阶矩阵旋转。"
+      },
+      {
+        "id": "020-n3",
+        "kind": "normal",
+        "input": "2\n1 2\n3 4\n",
+        "expectedOutput": "3 1\n4 2\n",
+        "rationale": "二阶矩阵旋转。"
+      },
+      {
+        "id": "020-e1",
+        "kind": "edge",
+        "input": "1\n7\n",
+        "expectedOutput": "7\n",
+        "rationale": "一阶矩阵。"
+      },
+      {
+        "id": "020-e2",
+        "kind": "edge",
+        "input": "2\n0 0\n0 0\n",
+        "expectedOutput": "0 0\n0 0\n",
+        "rationale": "全零矩阵。"
+      }
+    ]
+  },
+  {
+    "order": 21,
+    "fileName": "021搜索二维矩阵 II.py",
+    "testCases": [
+      {
+        "id": "021-n1",
+        "kind": "normal",
+        "input": "5 5\n1 4 7 11 15\n2 5 8 12 19\n3 6 9 16 22\n10 13 14 17 24\n18 21 23 26 30\n5\n",
+        "expectedOutput": "true\n",
+        "rationale": "目标位于矩阵中。"
+      },
+      {
+        "id": "021-n2",
+        "kind": "normal",
+        "input": "5 5\n1 4 7 11 15\n2 5 8 12 19\n3 6 9 16 22\n10 13 14 17 24\n18 21 23 26 30\n20\n",
+        "expectedOutput": "false\n",
+        "rationale": "目标不在矩阵中。"
+      },
+      {
+        "id": "021-n3",
+        "kind": "normal",
+        "input": "2 3\n1 3 5\n2 4 6\n6\n",
+        "expectedOutput": "true\n",
+        "rationale": "目标位于右下角。"
+      },
+      {
+        "id": "021-e1",
+        "kind": "edge",
+        "input": "1 1\n-1\n-1\n",
+        "expectedOutput": "true\n",
+        "rationale": "单元素命中。"
+      },
+      {
+        "id": "021-e2",
+        "kind": "edge",
+        "input": "1 1\n-1\n0\n",
+        "expectedOutput": "false\n",
+        "rationale": "单元素未命中。"
+      }
+    ]
+  },
+  {
+    "order": 22,
+    "fileName": "022相交链表.py",
+    "testCases": [
+      {
+        "id": "022-n1",
+        "kind": "normal",
+        "input": "2 2 2\n4 1\n5 6\n8 4\n",
+        "expectedOutput": "8\n",
+        "rationale": "两条链表在公共尾部相交。"
+      },
+      {
+        "id": "022-n2",
+        "kind": "normal",
+        "input": "1 0 1\n7\n9\n",
+        "expectedOutput": "9\n",
+        "rationale": "一条链表直接从公共节点开始。"
+      },
+      {
+        "id": "022-n3",
+        "kind": "normal",
+        "input": "0 2 1\n5 6\n9\n",
+        "expectedOutput": "9\n",
+        "rationale": "另一条链表直接从公共节点开始。"
+      },
+      {
+        "id": "022-e1",
+        "kind": "edge",
+        "input": "2 2 0\n1 2\n3 4\n",
+        "expectedOutput": "null\n",
+        "rationale": "没有公共尾部。"
+      },
+      {
+        "id": "022-e2",
+        "kind": "edge",
+        "input": "0 0 1\n7\n",
+        "expectedOutput": "7\n",
+        "rationale": "两条链表没有独有前缀且共享唯一节点，交点就是各自头节点。"
+      }
+    ]
+  },
+  {
+    "order": 23,
+    "fileName": "023反转链表.py",
+    "testCases": [
+      {
+        "id": "023-n1",
+        "kind": "normal",
+        "input": "5\n1 2 3 4 5\n",
+        "expectedOutput": "5 4 3 2 1\n",
+        "rationale": "常规多节点链表。"
+      },
+      {
+        "id": "023-n2",
+        "kind": "normal",
+        "input": "2\n-1 3\n",
+        "expectedOutput": "3 -1\n",
+        "rationale": "包含负值的两节点链表。"
+      },
+      {
+        "id": "023-n3",
+        "kind": "normal",
+        "input": "3\n7 7 7\n",
+        "expectedOutput": "7 7 7\n",
+        "rationale": "重复节点值。"
+      },
+      {
+        "id": "023-e1",
+        "kind": "edge",
+        "input": "0\n",
+        "expectedOutput": "\n",
+        "rationale": "空链表。"
+      },
+      {
+        "id": "023-e2",
+        "kind": "edge",
+        "input": "1\n42\n",
+        "expectedOutput": "42\n",
+        "rationale": "单节点链表。"
+      }
+    ]
+  },
+  {
+    "order": 24,
+    "fileName": "024回文链表.py",
+    "testCases": [
+      {
+        "id": "024-n1",
+        "kind": "normal",
+        "input": "4\n1 2 2 1\n",
+        "expectedOutput": "true\n",
+        "rationale": "偶数长度回文。"
+      },
+      {
+        "id": "024-n2",
+        "kind": "normal",
+        "input": "4\n1 2 3 4\n",
+        "expectedOutput": "false\n",
+        "rationale": "非回文链表。"
+      },
+      {
+        "id": "024-n3",
+        "kind": "normal",
+        "input": "5\n1 2 3 2 1\n",
+        "expectedOutput": "true\n",
+        "rationale": "奇数长度回文。"
+      },
+      {
+        "id": "024-e1",
+        "kind": "edge",
+        "input": "2\n1 1\n",
+        "expectedOutput": "true\n",
+        "rationale": "最短偶数长度回文，验证快慢指针跨过右半段后逐项比较。"
+      },
+      {
+        "id": "024-e2",
+        "kind": "edge",
+        "input": "1\n9\n",
+        "expectedOutput": "true\n",
+        "rationale": "单节点链表。"
+      }
+    ]
+  },
+  {
+    "order": 25,
+    "fileName": "025环形链表.py",
+    "testCases": [
+      {
+        "id": "025-n1",
+        "kind": "normal",
+        "input": "4\n3 2 0 -4\n1\n",
+        "expectedOutput": "true\n",
+        "rationale": "尾节点连回中间节点。"
+      },
+      {
+        "id": "025-n2",
+        "kind": "normal",
+        "input": "2\n1 2\n-1\n",
+        "expectedOutput": "false\n",
+        "rationale": "无环链表。"
+      },
+      {
+        "id": "025-n3",
+        "kind": "normal",
+        "input": "3\n1 2 3\n0\n",
+        "expectedOutput": "true\n",
+        "rationale": "尾节点连回头节点。"
+      },
+      {
+        "id": "025-e1",
+        "kind": "edge",
+        "input": "1\n5\n0\n",
+        "expectedOutput": "true\n",
+        "rationale": "单节点自环。"
+      },
+      {
+        "id": "025-e2",
+        "kind": "edge",
+        "input": "1\n5\n-1\n",
+        "expectedOutput": "false\n",
+        "rationale": "单节点无环。"
+      }
+    ]
+  },
+  {
+    "order": 26,
+    "fileName": "026环形链表 II.py",
+    "testCases": [
+      {
+        "id": "026-n1",
+        "kind": "normal",
+        "input": "4\n3 2 0 -4\n1\n",
+        "expectedOutput": "1\n",
+        "rationale": "入口位于中间。"
+      },
+      {
+        "id": "026-n2",
+        "kind": "normal",
+        "input": "2\n1 2\n-1\n",
+        "expectedOutput": "-1\n",
+        "rationale": "无环情况。"
+      },
+      {
+        "id": "026-n3",
+        "kind": "normal",
+        "input": "3\n1 2 3\n0\n",
+        "expectedOutput": "0\n",
+        "rationale": "入口为头节点。"
+      },
+      {
+        "id": "026-e1",
+        "kind": "edge",
+        "input": "1\n5\n0\n",
+        "expectedOutput": "0\n",
+        "rationale": "单节点自环入口。"
+      },
+      {
+        "id": "026-e2",
+        "kind": "edge",
+        "input": "1\n5\n-1\n",
+        "expectedOutput": "-1\n",
+        "rationale": "单节点无环。"
+      }
+    ]
+  },
+  {
+    "order": 27,
+    "fileName": "027合并两个有序链表.py",
+    "testCases": [
+      {
+        "id": "027-n1",
+        "kind": "normal",
+        "input": "3\n1 2 4\n3\n1 3 4\n",
+        "expectedOutput": "1 1 2 3 4 4\n",
+        "rationale": "两条链表交错合并。"
+      },
+      {
+        "id": "027-n2",
+        "kind": "normal",
+        "input": "2\n-3 5\n3\n-4 -1 6\n",
+        "expectedOutput": "-4 -3 -1 5 6\n",
+        "rationale": "含负值的有序链表。"
+      },
+      {
+        "id": "027-n3",
+        "kind": "normal",
+        "input": "3\n1 1 2\n3\n1 1 3\n",
+        "expectedOutput": "1 1 1 1 2 3\n",
+        "rationale": "相等元素的合并。"
+      },
+      {
+        "id": "027-e1",
+        "kind": "edge",
+        "input": "0\n3\n1 2 3\n",
+        "expectedOutput": "1 2 3\n",
+        "rationale": "第一条链表为空。"
+      },
+      {
+        "id": "027-e2",
+        "kind": "edge",
+        "input": "0\n0\n",
+        "expectedOutput": "\n",
+        "rationale": "两条链表均为空。"
+      }
+    ]
+  },
+  {
+    "order": 28,
+    "fileName": "028两数相加.py",
+    "testCases": [
+      {
+        "id": "028-n1",
+        "kind": "normal",
+        "input": "3\n2 4 3\n3\n5 6 4\n",
+        "expectedOutput": "7 0 8\n",
+        "rationale": "等长链表逐位相加。"
+      },
+      {
+        "id": "028-n2",
+        "kind": "normal",
+        "input": "2\n9 9\n1\n1\n",
+        "expectedOutput": "0 0 1\n",
+        "rationale": "跨多位进位。"
+      },
+      {
+        "id": "028-n3",
+        "kind": "normal",
+        "input": "1\n0\n1\n0\n",
+        "expectedOutput": "0\n",
+        "rationale": "零加零。"
+      },
+      {
+        "id": "028-e1",
+        "kind": "edge",
+        "input": "1\n9\n1\n1\n",
+        "expectedOutput": "0 1\n",
+        "rationale": "最高位产生新进位。"
+      },
+      {
+        "id": "028-e2",
+        "kind": "edge",
+        "input": "1\n9\n2\n9 9\n",
+        "expectedOutput": "8 0 1\n",
+        "rationale": "长度不等并连续产生进位，最终需要追加新的最高位。"
+      }
+    ]
+  },
+  {
+    "order": 29,
+    "fileName": "029删除链表的倒数第 N 个结点.py",
+    "testCases": [
+      {
+        "id": "029-n1",
+        "kind": "normal",
+        "input": "5\n1 2 3 4 5\n2\n",
+        "expectedOutput": "1 2 3 5\n",
+        "rationale": "删除中间偏后的节点。"
+      },
+      {
+        "id": "029-n2",
+        "kind": "normal",
+        "input": "5\n1 2 3 4 5\n5\n",
+        "expectedOutput": "2 3 4 5\n",
+        "rationale": "删除头节点。"
+      },
+      {
+        "id": "029-n3",
+        "kind": "normal",
+        "input": "3\n1 2 3\n1\n",
+        "expectedOutput": "1 2\n",
+        "rationale": "删除尾节点。"
+      },
+      {
+        "id": "029-e1",
+        "kind": "edge",
+        "input": "1\n7\n1\n",
+        "expectedOutput": "\n",
+        "rationale": "删除唯一节点。"
+      },
+      {
+        "id": "029-e2",
+        "kind": "edge",
+        "input": "2\n8 9\n2\n",
+        "expectedOutput": "9\n",
+        "rationale": "删除两节点链表的头。"
+      }
+    ]
+  },
+  {
+    "order": 30,
+    "fileName": "030两两交换链表中的节点.py",
+    "testCases": [
+      {
+        "id": "030-n1",
+        "kind": "normal",
+        "input": "4\n1 2 3 4\n",
+        "expectedOutput": "2 1 4 3\n",
+        "rationale": "偶数长度链表两两交换。"
+      },
+      {
+        "id": "030-n2",
+        "kind": "normal",
+        "input": "5\n1 2 3 4 5\n",
+        "expectedOutput": "2 1 4 3 5\n",
+        "rationale": "奇数长度保留尾节点。"
+      },
+      {
+        "id": "030-n3",
+        "kind": "normal",
+        "input": "2\n9 8\n",
+        "expectedOutput": "8 9\n",
+        "rationale": "仅交换一对节点。"
+      },
+      {
+        "id": "030-e1",
+        "kind": "edge",
+        "input": "0\n",
+        "expectedOutput": "\n",
+        "rationale": "空链表。"
+      },
+      {
+        "id": "030-e2",
+        "kind": "edge",
+        "input": "1\n7\n",
+        "expectedOutput": "7\n",
+        "rationale": "单节点链表。"
+      }
+    ]
+  },
+  {
+    "order": 31,
+    "fileName": "031K 个一组翻转链表.py",
+    "testCases": [
+      {
+        "id": "031-n1",
+        "kind": "normal",
+        "input": "5\n1 2 3 4 5\n2\n",
+        "expectedOutput": "2 1 4 3 5\n",
+        "rationale": "每两节点翻转，保留尾部。"
+      },
+      {
+        "id": "031-n2",
+        "kind": "normal",
+        "input": "5\n1 2 3 4 5\n3\n",
+        "expectedOutput": "3 2 1 4 5\n",
+        "rationale": "每三节点翻转。"
+      },
+      {
+        "id": "031-n3",
+        "kind": "normal",
+        "input": "6\n1 2 3 4 5 6\n2\n",
+        "expectedOutput": "2 1 4 3 6 5\n",
+        "rationale": "所有节点恰好分组。"
+      },
+      {
+        "id": "031-e1",
+        "kind": "edge",
+        "input": "1\n7\n1\n",
+        "expectedOutput": "7\n",
+        "rationale": "单节点且组大小为一。"
+      },
+      {
+        "id": "031-e2",
+        "kind": "edge",
+        "input": "5\n1 2 3 4 5\n3\n",
+        "expectedOutput": "3 2 1 4 5\n",
+        "rationale": "末尾剩余节点不足一组，只有完整的首组应被翻转。"
+      }
+    ]
+  },
+  {
+    "order": 32,
+    "fileName": "032随机链表的复制.py",
+    "testCases": [
+      {
+        "id": "032-n1",
+        "kind": "normal",
+        "input": "5\n7 -1\n13 0\n11 4\n10 2\n1 0\n",
+        "expectedOutput": "5\n7 -1\n13 0\n11 4\n10 2\n1 0\n",
+        "rationale": "随机指针指向前后节点。"
+      },
+      {
+        "id": "032-n2",
+        "kind": "normal",
+        "input": "2\n1 1\n2 1\n",
+        "expectedOutput": "2\n1 1\n2 1\n",
+        "rationale": "随机指针可自指。"
+      },
+      {
+        "id": "032-n3",
+        "kind": "normal",
+        "input": "3\n3 -1\n3 0\n3 -1\n",
+        "expectedOutput": "3\n3 -1\n3 0\n3 -1\n",
+        "rationale": "重复值与空随机指针。"
+      },
+      {
+        "id": "032-e1",
+        "kind": "edge",
+        "input": "0\n",
+        "expectedOutput": "0\n",
+        "rationale": "空随机链表。"
+      },
+      {
+        "id": "032-e2",
+        "kind": "edge",
+        "input": "1\n42 -1\n",
+        "expectedOutput": "1\n42 -1\n",
+        "rationale": "单节点且随机指针为空。"
+      }
+    ]
+  },
+  {
+    "order": 33,
+    "fileName": "033排序链表.py",
+    "testCases": [
+      {
+        "id": "033-n1",
+        "kind": "normal",
+        "input": "4\n4 2 1 3\n",
+        "expectedOutput": "1 2 3 4\n",
+        "rationale": "无序链表归并排序。"
+      },
+      {
+        "id": "033-n2",
+        "kind": "normal",
+        "input": "5\n-1 5 3 4 0\n",
+        "expectedOutput": "-1 0 3 4 5\n",
+        "rationale": "包含负数的排序。"
+      },
+      {
+        "id": "033-n3",
+        "kind": "normal",
+        "input": "5\n3 1 3 2 1\n",
+        "expectedOutput": "1 1 2 3 3\n",
+        "rationale": "含重复值的排序。"
+      },
+      {
+        "id": "033-e1",
+        "kind": "edge",
+        "input": "0\n",
+        "expectedOutput": "\n",
+        "rationale": "空链表。"
+      },
+      {
+        "id": "033-e2",
+        "kind": "edge",
+        "input": "1\n7\n",
+        "expectedOutput": "7\n",
+        "rationale": "单节点链表。"
+      }
+    ]
+  },
+  {
+    "order": 34,
+    "fileName": "034合并 K 个升序链表.py",
+    "testCases": [
+      {
+        "id": "034-n1",
+        "kind": "normal",
+        "input": "3\n3 1 4 5\n3 1 3 4\n2 2 6\n",
+        "expectedOutput": "1 1 2 3 4 4 5 6\n",
+        "rationale": "三条有序链表交错合并。"
+      },
+      {
+        "id": "034-n2",
+        "kind": "normal",
+        "input": "2\n0\n3 1 2 3\n",
+        "expectedOutput": "1 2 3\n",
+        "rationale": "包含空链表。"
+      },
+      {
+        "id": "034-n3",
+        "kind": "normal",
+        "input": "3\n2 -3 0\n3 -2 2 2\n1 5\n",
+        "expectedOutput": "-3 -2 0 2 2 5\n",
+        "rationale": "含负数和重复值。"
+      },
+      {
+        "id": "034-e1",
+        "kind": "edge",
+        "input": "0\n",
+        "expectedOutput": "\n",
+        "rationale": "零条链表。"
+      },
+      {
+        "id": "034-e2",
+        "kind": "edge",
+        "input": "1\n0\n",
+        "expectedOutput": "\n",
+        "rationale": "唯一链表为空。"
+      }
+    ]
+  }
+]

@@ -1,0 +1,122 @@
+{
+  "name": "hot100-ai-practice",
+  "displayName": "Hot 100 AI 练习",
+  "description": "在 VS Code 侧边栏练习 LeetCode Hot 100，并使用 OpenAI 兼容接口获得 AI 评审。",
+  "version": "0.3.0",
+  "publisher": "local",
+  "private": true,
+  "license": "UNLICENSED",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Education",
+    "Other"
+  ],
+  "keywords": [
+    "leetcode",
+    "hot100",
+    "python",
+    "ai"
+  ],
+  "activationEvents": [
+    "onView:hot100Ai.sidebar",
+    "onCommand:hot100Ai.focus",
+    "onCommand:hot100Ai.runSamples",
+    "onCommand:hot100Ai.review",
+    "onCommand:hot100Ai.openSettings"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "hot100Ai",
+          "title": "Hot 100 AI",
+          "icon": "media/hot100.svg"
+        }
+      ]
+    },
+    "views": {
+      "hot100Ai": [
+        {
+          "type": "webview",
+          "id": "hot100Ai.sidebar",
+          "name": "Hot 100 AI"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "hot100Ai.focus",
+        "title": "Hot 100 AI: 打开侧边栏"
+      },
+      {
+        "command": "hot100Ai.runSamples",
+        "title": "Hot 100 AI: 运行样例",
+        "icon": "$(run)"
+      },
+      {
+        "command": "hot100Ai.review",
+        "title": "Hot 100 AI: AI 评审",
+        "icon": "$(sparkle)"
+      },
+      {
+        "command": "hot100Ai.openSettings",
+        "title": "Hot 100 AI: 打开设置",
+        "icon": "$(gear)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "hot100Ai.runSamples",
+          "when": "view == hot100Ai.sidebar",
+          "group": "navigation@1"
+        },
+        {
+          "command": "hot100Ai.review",
+          "when": "view == hot100Ai.sidebar",
+          "group": "navigation@2"
+        },
+        {
+          "command": "hot100Ai.openSettings",
+          "when": "view == hot100Ai.sidebar",
+          "group": "navigation@3"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "clean": "node scripts/clean.mjs",
+    "compile": "node esbuild.mjs",
+    "watch": "node esbuild.mjs --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "compile:test": "tsc -p tsconfig.integration.json",
+    "test:extension": "npm run compile && npm run compile:test && node dist-test/runTest.js",
+    "sync:io-contracts": "node scripts/sync-io-contracts.mjs",
+    "sync:test-cases": "node scripts/sync-test-cases.mjs",
+    "validate:data": "node scripts/validate-data.mjs",
+    "vscode:prepublish": "npm run validate:data && npm run typecheck && npm run test && npm run compile",
+    "package": "vsce package --no-dependencies --allow-missing-repository"
+  },
+  "dependencies": {
+    "dompurify": "^3.2.6",
+    "katex": "^0.17.0",
+    "marked": "^15.0.12",
+    "marked-katex-extension": "^5.1.10"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.30",
+    "@types/turndown": "^5.0.5",
+    "@types/vscode": "^1.85.0",
+    "@vscode/test-electron": "^2.5.2",
+    "@vscode/vsce": "^3.6.0",
+    "esbuild": "^0.25.5",
+    "turndown": "^7.2.0",
+    "typescript": "^5.8.3",
+    "vitest": "^3.2.2"
+  }
+}

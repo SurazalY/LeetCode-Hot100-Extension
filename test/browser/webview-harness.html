@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="/media/styles.css">
+  <link rel="stylesheet" href="/dist/webview.css">
+  <title>Hot 100 Webview Test</title>
+</head>
+<body>
+  <div id="app"></div>
+  <script>
+    const summaries = Array.from({ length: 100 }, (_, index) => ({
+      order: index + 1,
+      leetcodeId: index + 1,
+      slug: `problem-${index + 1}`,
+      title: `测试题目 ${index + 1}`,
+      titleEn: `Problem ${index + 1}`,
+      difficulty: index % 3 === 0 ? "easy" : index % 3 === 1 ? "medium" : "hard",
+      category: "测试分类",
+    }));
+    const createProblem = (order) => ({
+      ...summaries[order - 1],
+      sourceUrl: "https://leetcode.cn/",
+      statementMarkdown: "这是一段 **加粗题意**。\n\n## 子标题\n\n- 第一项\n- 第二项\n\n**示例 1：**\n\n**输入：**nums = [1,2]\n**输出：**3",
+      constraints: ["`1 <= n <= 10^5`", "元素均为整数"],
+      inputFormat: "n，随后 n 个整数",
+      outputFormat: "结果整数",
+      examples: [],
+      testCases: [{
+        id: `${order}-n1`,
+        kind: "normal",
+        input: "3\n1 2 3\n",
+        expectedOutput: "6\n",
+        rationale: "基础 ACM 输入",
+      }],
+    });
+    let hostState = {
+      problems: summaries,
+      selectedProblem: createProblem(35),
+      sessions: [{
+        id: "review-1",
+        problemOrder: 35,
+        createdAt: new Date().toISOString(),
+        model: "test-model",
+        codeSnapshot: "print(6)",
+        sourceFile: "answer.py",
+        executionResults: [],
+        messages: [{
+          id: "answer-1",
+          role: "assistant",
+          content: "## 结论\n\n公式 \\(T(n)=O(n)\\)。\n\n\\[S = \\sum_{i=1}^{n} i\\]",
+          createdAt: new Date().toISOString(),
+          status: "complete",
+        }],
+      }],
+      selectedSessionId: "review-1",
+      settings: { apiKey: "", baseUrl: "", model: "", pythonCommand: "python" },
+      manualResults: [],
+      busy: false,
+      streaming: false,
+    };
+    const sendToWebview = (data) => window.dispatchEvent(new MessageEvent("message", { data }));
+    window.acquireVsCodeApi = () => ({
+      getState: () => undefined,
+      setState: () => undefined,
+      postMessage: (message) => {
+        if (message.type === "ready") {
+          setTimeout(() => sendToWebview({ type: "hydrate", payload: hostState }), 0);
+        }
+        if (message.type === "selectProblem") {
+          hostState = { ...hostState, selectedProblem: createProblem(message.order) };
+          sendToWebview({ type: "stateUpdated", payload: hostState });
+          sendToWebview({ type: "navigate", page: "detail" });
+        }
+      },
+    });
+  </script>
+  <script src="/dist/webview.js"></script>
+</body>
+</html>
