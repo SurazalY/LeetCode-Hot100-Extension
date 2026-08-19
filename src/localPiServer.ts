@@ -30,6 +30,23 @@ export class LocalPiServer {
     return join(homedir(), ".pi", "agent");
   }
 
+  public getDefaultProvider(): string {
+    try {
+      const settingsPath = join(this.getPiDir(), "settings.json");
+      if (existsSync(settingsPath)) {
+        const settings = JSON.parse(readFileSync(settingsPath, "utf8")) as {
+          defaultProvider?: string;
+        };
+        if (settings.defaultProvider) {
+          return settings.defaultProvider;
+        }
+      }
+    } catch {
+      // ignore
+    }
+    return "antigravity";
+  }
+
   public getLocalModels(): string[] {
     const models: string[] = [];
     try {
@@ -202,11 +219,14 @@ export class LocalPiServer {
 
     const isWindows = process.platform === "win32";
     const piCmd = isWindows ? "pi.cmd" : "pi";
+    const provider = this.getDefaultProvider();
     const piArgs = ["-p", "--no-tools"];
+    if (provider) {
+      piArgs.push("--provider", provider);
+    }
     if (model) {
       piArgs.push("--model", model);
     }
-    piArgs.push(prompt);
 
     const child = spawn(piCmd, piArgs, {
       shell: isWindows,
@@ -214,11 +234,19 @@ export class LocalPiServer {
         ...process.env,
         PI_OFFLINE: "0",
       },
+      stdio: ["pipe", "pipe", "pipe"],
     });
 
     this.activeProcesses.add(child);
 
+    // 写入 Prompt 到 stdin
+    child.stdin.write(prompt, "utf8");
+    child.stdin.end();
+
     let clientDisconnected = false;
+    let stdoutBuffer = "";
+    let stderrBuffer = "";
+
     req.on("close", () => {
       clientDisconnected = true;
       try {
@@ -232,6 +260,7 @@ export class LocalPiServer {
     child.stdout.on("data", (chunk: Buffer) => {
       if (clientDisconnected) return;
       const text = chunk.toString("utf8");
+      stdoutBuffer += text;
       if (text) {
         const ssePayload = {
           id: `chatcmpl-${Date.now()}`,
@@ -245,12 +274,18 @@ export class LocalPiServer {
     });
 
     child.stderr.on("data", (chunk: Buffer) => {
-      // 记录或静默处理 stderr
+      stderrBuffer += chunk.toString("utf8");
     });
 
     child.on("close", (code) => {
       this.activeProcesses.delete(child);
       if (!clientDisconnected) {
+        if (code !== 0 && !stdoutBuffer.trim()) {
+          const errorPayload = {
+            error: { message: `Pi 执行返回错误（退出码 ${code}）：${stderrBuffer.slice(0, 500) || "未收到模型输出"}` },
+          };
+          res.write(`data: ${JSON.stringify(errorPayload)}\n\n`);
+        }
         res.write("data: [DONE]\n\n");
         res.end();
       }
