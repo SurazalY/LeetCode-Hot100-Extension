@@ -136,6 +136,14 @@ select { min-height: 32px; padding: 0 7px; }
 .follow-up-form textarea { width: 100%; resize: vertical; padding: 8px; }
 .form-actions { display: flex; justify-content: flex-end; gap: 6px; }
 
+.pi-server-card { margin-bottom: 12px; background: var(--surface-raised); border-color: color-mix(in srgb, var(--accent) 30%, var(--line)); }
+.pi-card-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.pi-title-block { display: flex; align-items: center; gap: 8px; }
+.status-badge { display: inline-flex; align-items: center; padding: 2px 7px; border-radius: 99px; font-size: 11px; }
+.status-badge.online { color: var(--vscode-testing-iconPassed); background: color-mix(in srgb, var(--vscode-testing-iconPassed) 14%, transparent); }
+.status-badge.offline { color: var(--muted); background: color-mix(in srgb, var(--muted) 14%, transparent); }
+.pi-desc { margin: 8px 0 0; color: var(--muted); font-size: 11px; line-height: 1.45; }
+
 .settings-intro { padding: 18px 2px 4px; }
 .settings-form { display: grid; gap: 7px; }
 .settings-form label { margin-top: 5px; font-weight: 650; }

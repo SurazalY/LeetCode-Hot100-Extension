@@ -1,6 +1,7 @@
 import { randomBytes, randomUUID } from "node:crypto";
 import * as vscode from "vscode";
-import { OpenAIClient, validateSettings } from "./openAIClient";
+import { LocalPiServer } from "./localPiServer";
+import { isLocalEndpoint, OpenAIClient, validateSettings } from "./openAIClient";
 import { buildChatMessages } from "./prompt";
 import { ProblemRepository } from "./problemRepository";
 import { PythonRunner } from "./pythonRunner";
@@ -38,11 +39,15 @@ export class SidebarProvider implements vscode.WebviewViewProvider {
   private readonly state: StateStore;
   private readonly runner: PythonRunner;
   private readonly client = new OpenAIClient();
+  private readonly localPiServer = new LocalPiServer();
 
   public constructor(private readonly context: vscode.ExtensionContext) {
     this.settings = new SettingsStore(context.globalState);
     this.state = new StateStore(context.workspaceState);
     this.runner = new PythonRunner(context);
+    context.subscriptions.push({
+      dispose: () => void this.localPiServer.stop(),
+    });
   }
 
   public resolveWebviewView(view: vscode.WebviewView): void {
@@ -82,6 +87,7 @@ export class SidebarProvider implements vscode.WebviewViewProvider {
     }
     const settings = this.settings.get();
     assertReviewSettings(settings);
+    await this.ensureLocalServerIfConfigured(settings.baseUrl);
     const problem = this.problems.getByOrder(this.state.getSelectedProblemOrder());
     this.busy = true;
     await this.post({ type: "runStarted", purpose: "review" });
@@ -157,6 +163,7 @@ export class SidebarProvider implements vscode.WebviewViewProvider {
     }
     const settings = this.settings.get();
     assertReviewSettings(settings);
+    await this.ensureLocalServerIfConfigured(settings.baseUrl);
     if (settings.model !== session.model) {
       throw new Error(`当前会话绑定模型 ${session.model}；如需使用 ${settings.model}，请重新发起评审。`);
     }
@@ -236,6 +243,41 @@ export class SidebarProvider implements vscode.WebviewViewProvider {
     });
   }
 
+  private async ensureLocalServerIfConfigured(baseUrl: string): Promise<void> {
+    try {
+      const url = new URL(baseUrl);
+      if (isLocalEndpoint(url) && (url.port === "8000" || url.port === String(this.localPiServer.getStatus().port))) {
+        if (!this.localPiServer.getStatus().running) {
+          await this.localPiServer.start(url.port ? Number(url.port) : 8000);
+        }
+      }
+    } catch {
+      // ignore
+    }
+  }
+
+  private async handleStartLocalPi(port?: number): Promise<void> {
+    const status = await this.localPiServer.start(port || 8000);
+    const current = this.settings.get();
+    if (!current.baseUrl || current.baseUrl.includes("127.0.0.1") || current.baseUrl.includes("localhost")) {
+      const updated: AppSettings = {
+        ...current,
+        baseUrl: status.url,
+        model: current.model || status.defaultModel,
+      };
+      await this.settings.save(updated);
+    }
+    await this.post({ type: "localPiStatus", status, message: `本地 Pi 服务已在 ${status.url} 启动` });
+    await this.postState();
+  }
+
+  private async handleStopLocalPi(): Promise<void> {
+    await this.localPiServer.stop();
+    const status = this.localPiServer.getStatus();
+    await this.post({ type: "localPiStatus", status, message: "本地 Pi 服务已停止" });
+    await this.postState();
+  }
+
   private cancelActiveRequest(): void {
     if (!this.activeRequest) {
       throw new Error("当前没有可取消的 AI 请求。");
@@ -244,6 +286,7 @@ export class SidebarProvider implements vscode.WebviewViewProvider {
   }
 
   private async loadModels(apiKey: string, baseUrl: string): Promise<void> {
+    await this.ensureLocalServerIfConfigured(baseUrl);
     const models = await this.client.listModels(apiKey.trim(), baseUrl.trim().replace(/\/+$/u, ""));
     await this.post({ type: "modelsLoaded", models });
   }
@@ -295,6 +338,12 @@ export class SidebarProvider implements vscode.WebviewViewProvider {
         case "showProblemList":
           await this.post({ type: "navigate", page: "list" });
           break;
+        case "startLocalPi":
+          await this.handleStartLocalPi(request.port);
+          break;
+        case "stopLocalPi":
+          await this.handleStopLocalPi();
+          break;
       }
     } catch (error) {
       await this.post({ type: "error", operation: request.type, message: errorMessage(error) });
@@ -312,6 +361,7 @@ export class SidebarProvider implements vscode.WebviewViewProvider {
       selectedSessionId: this.state.getSelectedSession(selectedProblemOrder)?.id,
       settings: this.settings.get(),
       publicSettings: this.settings.toPublic(),
+      localPiStatus: this.localPiServer.getStatus(),
       manualResults: this.manualResults,
       busy: this.busy,
       streaming: Boolean(this.activeRequest),

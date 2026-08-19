@@ -88,6 +88,13 @@ export interface PublicSettings {
   pythonCommand: string;
 }
 
+export interface LocalPiStatus {
+  running: boolean;
+  port: number;
+  url: string;
+  defaultModel: string;
+}
+
 export type WebviewRequest =
   | { type: "ready" }
   | { type: "selectProblem"; order: number }
@@ -99,7 +106,9 @@ export type WebviewRequest =
   | { type: "saveSettings"; settings: AppSettings }
   | { type: "selectSession"; sessionId: string }
   | { type: "openSettings" }
-  | { type: "showProblemList" };
+  | { type: "showProblemList" }
+  | { type: "startLocalPi"; port?: number }
+  | { type: "stopLocalPi" };
 
 export type HostMessage =
   | { type: "hydrate"; payload: unknown }
@@ -113,4 +122,6 @@ export type HostMessage =
   | { type: "modelsLoaded"; models: string[] }
   | { type: "settingsSaved"; settings: PublicSettings }
   | { type: "navigate"; page: "list" | "detail" | "settings" }
+  | { type: "localPiStatus"; status: LocalPiStatus; message?: string }
   | { type: "error"; operation: string; message: string };
+

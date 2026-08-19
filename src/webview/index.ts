@@ -13,6 +13,7 @@ import type {
   AppSettings,
   ExecutionResult,
   HostMessage,
+  LocalPiStatus,
   Problem,
   ReviewSession,
   WebviewRequest,
@@ -40,6 +41,7 @@ interface ViewState {
   sessions: ReviewSession[];
   selectedSessionId?: string;
   settings: AppSettings;
+  localPiStatus?: LocalPiStatus;
   manualResults: ExecutionResult[];
   busy: boolean;
   streaming: boolean;
@@ -342,12 +344,33 @@ function renderSessions(selectedSession: ReviewSession | undefined): string {
 function renderSettings(): void {
   if (!state) return;
   const settings = settingsDraft ?? state.settings;
+  const piStatus = state.localPiStatus;
+  const piRunning = Boolean(piStatus?.running);
+
   renderShell(`
     <section class="settings-intro">
       <span class="eyebrow">LOCAL CONFIGURATION</span>
       <h1>连接你的模型</h1>
       <p>配置保存在本机 IDE 全局状态中，不会写入当前工作区，也不会自动同步。</p>
     </section>
+
+    <section class="panel pi-server-card">
+      <div class="pi-card-header">
+        <div class="pi-title-block">
+          <strong>本地 Pi 服务</strong>
+          <span class="status-badge ${piRunning ? "online" : "offline"}">${piRunning ? `🟢 运行中 · 端口 ${piStatus?.port || 8000}` : "⚪ 未运行"}</span>
+        </div>
+        <div class="pi-card-actions">
+          ${
+            piRunning
+              ? `<button type="button" class="button secondary compact" data-action="stop-pi">⏹ 停止服务</button>`
+              : `<button type="button" class="button primary compact" data-action="start-pi">🚀 一键启动 Pi 服务</button>`
+          }
+        </div>
+      </div>
+      <p class="pi-desc">${piRunning ? `本地服务运行在 ${escapeHtml(piStatus?.url)}，已自动连接你配置的 Pi 模型。` : `点击启动后将在本地 8000 端口拉起 Pi 桥接服务，并自动填入 Base URL 与推荐模型。`}</p>
+    </section>
+
     <form id="settings-form" class="settings-form panel">
       <label for="base-url">Base URL</label>
       <div class="presets-row" aria-label="端点预设">
@@ -383,6 +406,20 @@ function renderSettings(): void {
       <p>API Key 按本项目约定不做额外加密。请只在你信任的本机用户环境中使用。</p>
     </section>
   `, "设置", true);
+
+  document.querySelector<HTMLElement>("[data-action='start-pi']")?.addEventListener("click", () => {
+    progressText = "正在启动本地 Pi 服务…";
+    errorText = "";
+    renderSettings();
+    post({ type: "startLocalPi" });
+  });
+
+  document.querySelector<HTMLElement>("[data-action='stop-pi']")?.addEventListener("click", () => {
+    progressText = "正在停止本地 Pi 服务…";
+    errorText = "";
+    renderSettings();
+    post({ type: "stopLocalPi" });
+  });
 
   document.querySelectorAll<HTMLElement>("[data-preset-url]").forEach((element) => {
     element.addEventListener("click", () => {
@@ -524,6 +561,20 @@ window.addEventListener("message", (event: MessageEvent<HostMessage>) => {
     case "modelsLoaded":
       availableModels = message.models;
       progressText = `已加载 ${message.models.length} 个模型，可从输入框选择。`;
+      render();
+      break;
+    case "localPiStatus":
+      if (state) {
+        state.localPiStatus = message.status;
+        if (message.status.running && (!state.settings.baseUrl || state.settings.baseUrl.includes("127.0.0.1") || state.settings.baseUrl.includes("localhost"))) {
+          state.settings.baseUrl = message.status.url;
+          if (!state.settings.model) {
+            state.settings.model = message.status.defaultModel;
+          }
+        }
+      }
+      progressText = message.message || "";
+      errorText = "";
       render();
       break;
     case "settingsSaved":
